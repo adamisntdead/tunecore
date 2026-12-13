@@ -139,3 +139,4 @@ dialog h3{margin-top:23px;font-size:22px}
 @media(max-width:1050px){.sun{ry:55px}}
 @media(max-width:730px){.sun{ry:38px;cy:181px;cx:242px}.wave i:nth-child(-n+4){display:none}}
 @media(max-width:475px){.sun{ry:30px}.wave i:nth-child(-n+7){display:none}}
+#prompt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90%}
