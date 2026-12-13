@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.so
+*.egg-info/
+.venv/
+dist/
+build/
+.cache/
+.ruff_cache/
+*.db
+*.wav
+*.m4a
+*.mp3
+index.json
+demo/

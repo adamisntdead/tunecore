@@ -1,0 +1,600 @@
+file,start_s,tuning_cents,id,tune,setting,written,shift,estimated_played,score,runner_up,decision
+dev01.m4a,0,-7,2309,don't touch that green linnet,15681,Dmajor,0,D major,1.039,"cow that ate the blanket, the",accept
+dev01.m4a,5,-9,2309,don't touch that green linnet,15681,Dmajor,0,D major,1.033,monvara bridge,accept
+dev01.m4a,10,-10,2309,don't touch that green linnet,15681,Dmajor,0,D major,1.034,around the twist,accept
+dev01.m4a,15,-10,2309,don't touch that green linnet,15681,Dmajor,0,D major,1.089,"noon lassies, the",accept
+dev01.m4a,20,-10,2309,don't touch that green linnet,2309,Dmajor,0,D major,1.193,ricketts,accept
+dev01.m4a,25,-9,2309,don't touch that green linnet,38188,Dmajor,0,D major,1.173,"lyrical, the",accept
+dev01.m4a,30,-9,2309,don't touch that green linnet,38188,Dmajor,0,D major,1.131,"maid at the well, the",accept
+dev01.m4a,35,-10,2309,don't touch that green linnet,38188,Dmajor,0,D major,1.146,gan ainm,accept
+dev01.m4a,40,-7,2309,don't touch that green linnet,9525,Dmajor,0,D major,1.145,hoban's on 63rd,accept
+dev01.m4a,45,-8,2309,don't touch that green linnet,9525,Dmajor,0,D major,1.049,dionne,accept
+dev01.m4a,50,-8,2309,don't touch that green linnet,39507,Dmajor,0,D major,0.976,lady boildespudswell,accept
+dev01.m4a,55,-4,2309,don't touch that green linnet,9525,Dmajor,0,D major,1.085,devil's ladder,accept
+dev01.m4a,60,-4,2309,don't touch that green linnet,39507,Dmajor,0,D major,0.76,excelsior,unknown
+dev01.m4a,65,-5,2309,don't touch that green linnet,9525,Dmajor,0,D major,0.945,around the twist,accept
+dev01.m4a,70,-7,2309,don't touch that green linnet,15681,Dmajor,0,D major,0.948,up against the buachaláns,accept
+dev01.m4a,75,-3,2309,don't touch that green linnet,15681,Dmajor,0,D major,1.004,fisher's,accept
+dev01.m4a,80,-2,2309,don't touch that green linnet,15681,Dmajor,0,D major,1.116,ricketts,accept
+dev01.m4a,85,-7,2309,don't touch that green linnet,38188,Dmajor,0,D major,1.125,"lyrical, the",accept
+dev01.m4a,90,-8,2309,don't touch that green linnet,9525,Dmajor,0,D major,1.118,"lyrical, the",accept
+dev01.m4a,95,-6,2309,don't touch that green linnet,38188,Dmajor,0,D major,1.109,"hand organ, the",accept
+dev01.m4a,100,-6,2309,don't touch that green linnet,38188,Dmajor,0,D major,1.025,reel for rubik,accept
+dev01.m4a,105,-5,2309,don't touch that green linnet,38188,Dmajor,0,D major,0.972,flora macdonald,accept
+dev02.m4a,0,-16,1304,doctor o'neill,14616,Dmajor,0,D major,1.051,"merry month of may, the",accept
+dev02.m4a,5,-17,1304,doctor o'neill,1304,Dmajor,0,D major,1.099,"merry month of may, the",accept
+dev02.m4a,10,-18,1304,doctor o'neill,14616,Dmajor,0,D major,1.111,"merry month of may, the",accept
+dev02.m4a,15,-19,1304,doctor o'neill,1304,Dmajor,0,D major,1.037,delices de bretagne,accept
+dev02.m4a,20,-18,1304,doctor o'neill,1304,Dmajor,0,D major,0.999,father dollard's,accept
+dev02.m4a,25,-17,1304,doctor o'neill,14616,Dmajor,0,D major,0.998,"jointure, the",accept
+dev02.m4a,30,-19,1304,doctor o'neill,14616,Dmajor,0,D major,1.0,cavehill,accept
+dev02.m4a,35,-18,1304,doctor o'neill,14618,Dmajor,0,D major,0.873,shepherd's hey,review
+dev02.m4a,40,-14,1304,doctor o'neill,14618,Dmajor,0,D major,0.859,off she goes,review
+dev02.m4a,45,-11,1304,doctor o'neill,1304,Dmajor,0,D major,0.889,queen of the fair,accept
+dev02.m4a,50,-11,1304,doctor o'neill,14616,Dmajor,0,D major,0.923,michael wiggins in ireland,review
+dev02.m4a,55,-10,1304,doctor o'neill,14616,Dmajor,0,D major,0.963,miss douglas,review
+dev02.m4a,60,-11,1304,doctor o'neill,14616,Dmajor,0,D major,0.878,skea brae,review
+dev02.m4a,65,-13,1304,doctor o'neill,52961,Dmajor,0,D major,0.864,paddy clancy's,unknown
+dev02.m4a,70,-12,1304,doctor o'neill,52961,Dmajor,0,D major,0.828,francie byrne's,unknown
+dev02.m4a,75,-13,1304,doctor o'neill,52961,Dmajor,0,D major,0.864,"emyvale, the",unknown
+dev02.m4a,80,-16,1304,doctor o'neill,14616,Dmajor,0,D major,0.797,"twining branch, the",unknown
+dev02.m4a,85,-16,1304,doctor o'neill,14618,Dmajor,0,D major,1.077,"merry month of may, the",accept
+dev02.m4a,90,-17,1304,doctor o'neill,14618,Dmajor,0,D major,1.107,"merry month of may, the",accept
+dev02.m4a,95,-15,1304,doctor o'neill,14616,Dmajor,0,D major,1.053,"merry month of may, the",accept
+dev02.m4a,100,-13,1304,doctor o'neill,14616,Dmajor,0,D major,0.947,con mcginley's,accept
+dev02.m4a,105,-13,1304,doctor o'neill,14616,Dmajor,0,D major,0.947,con mcginley's,accept
+dev02.m4a,110,-15,1304,doctor o'neill,14616,Dmajor,0,D major,0.983,"jointure, the",accept
+dev02.m4a,115,-13,1304,doctor o'neill,1304,Dmajor,0,D major,0.914,joe mcgann's fiddle,accept
+dev02.m4a,120,-10,1304,doctor o'neill,1304,Dmajor,0,D major,0.856,shepherd's hey,unknown
+dev02.m4a,125,-11,1304,doctor o'neill,1304,Dmajor,0,D major,0.871,shepherd's hey,review
+dev02.m4a,130,-12,1304,doctor o'neill,1304,Dmajor,0,D major,0.891,"wandering minstrel, the",review
+dev02.m4a,135,-12,1304,doctor o'neill,14616,Dmajor,0,D major,0.948,"arigna, the",review
+dev02.m4a,140,-11,1304,doctor o'neill,14616,Dmajor,0,D major,0.858,"tempest, the",review
+dev02.m4a,145,-9,1304,doctor o'neill,52961,Dmajor,0,D major,0.778,paddy clancy's,unknown
+dev02.m4a,150,-10,1304,doctor o'neill,52961,Dmajor,0,D major,0.812,"willow runnel, the",unknown
+dev02.m4a,155,-12,1304,doctor o'neill,52961,Dmajor,0,D major,0.785,paddy clancy's,unknown
+dev03.m4a,0,-7,8164,"premier, the",19360,Gmajor,-2,F major,0.818,ballykett courthouse,unknown
+dev03.m4a,5,-5,514,down the broom,47964,Adorian,-2,G dorian,0.85,"drunken sailor's, the",unknown
+dev03.m4a,10,-6,553,"drunken sailor's, the",20770,Edorian,3,G dorian,1.178,"long rain, the",accept
+dev03.m4a,15,-3,3081,john brosnan's,3081,Bminor,-4,G minor,0.978,joey beaton's,unknown
+dev03.m4a,20,1,553,"drunken sailor's, the",20770,Edorian,3,G dorian,0.903,"long rain, the",unknown
+dev03.m4a,25,2,553,"drunken sailor's, the",20770,Edorian,3,G dorian,1.176,mayor harrison's fedora,accept
+dev03.m4a,30,4,553,"drunken sailor's, the",32089,Gminor,0,G minor,1.172,"whistling postman, the",accept
+dev03.m4a,35,1,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.244,biddy early,accept
+dev03.m4a,40,1,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.168,you're welcome home royal charlie,accept
+dev03.m4a,45,3,553,"drunken sailor's, the",18102,Gdorian,0,G dorian,1.17,an buinnean bui,accept
+dev03.m4a,50,1,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.191,mayor harrison's fedora,accept
+dev03.m4a,55,5,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.116,farewell to milltown,accept
+dev03.m4a,60,9,553,"drunken sailor's, the",24821,Gdorian,0,G dorian,1.068,farewell to milltown,accept
+dev03.m4a,65,6,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,0.944,palmer's gate,unknown
+dev03.m4a,70,4,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.064,frankenstein,accept
+dev03.m4a,75,6,553,"drunken sailor's, the",24821,Gdorian,0,G dorian,1.068,farewell to milltown,accept
+dev03.m4a,80,5,553,"drunken sailor's, the",18102,Gdorian,0,G dorian,0.962,contentment is wealth,accept
+dev03.m4a,85,6,553,"drunken sailor's, the",30531,Adorian,-2,G dorian,1.088,"stackallen, the",accept
+dev03.m4a,90,5,553,"drunken sailor's, the",25474,Edorian,3,G dorian,1.026,cahir's kitchen,accept
+dev03.m4a,95,3,553,"drunken sailor's, the",30531,Adorian,-2,G dorian,1.092,alastair of the den,accept
+dev03.m4a,100,2,553,"drunken sailor's, the",25474,Edorian,3,G dorian,1.11,cahir's kitchen,accept
+dev03.m4a,105,6,553,"drunken sailor's, the",24821,Gdorian,0,G dorian,1.054,cahir's kitchen,accept
+dev03.m4a,110,11,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.2,loch ordie,accept
+dev03.m4a,115,10,553,"drunken sailor's, the",24821,Gdorian,0,G dorian,1.142,moll's gap,accept
+dev03.m4a,120,7,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.138,contentment is wealth,accept
+dev03.m4a,125,7,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.147,joey beaton's,accept
+dev03.m4a,130,10,553,"drunken sailor's, the",24821,Gdorian,0,G dorian,1.13,"goldfinch, the",accept
+dev03.m4a,135,5,553,"drunken sailor's, the",20770,Edorian,3,G dorian,0.933,garrett barry's,review
+dev03.m4a,140,0,24521,gan ainm,51115,Edorian,3,G dorian,0.893,joey beaton's,unknown
+dev03.m4a,145,0,553,"drunken sailor's, the",20770,Edorian,3,G dorian,0.916,johnny cope,unknown
+dev03.m4a,150,0,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,0.844,cuckoo's nest,unknown
+dev03.m4a,155,0,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,0.921,"long rain, the",review
+dev03.m4a,160,2,553,"drunken sailor's, the",18102,Gdorian,0,G dorian,1.117,you're welcome home royal charlie,accept
+dev03.m4a,165,3,553,"drunken sailor's, the",553,Gdorian,0,G dorian,1.173,johnny cope,accept
+dev03.m4a,170,2,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.156,you're welcome home royal charlie,accept
+dev03.m4a,175,3,553,"drunken sailor's, the",18102,Gdorian,0,G dorian,1.097,"whistling postman, the",accept
+dev03.m4a,180,1,553,"drunken sailor's, the",553,Gdorian,0,G dorian,1.081,mayor harrison's fedora,accept
+dev03.m4a,185,2,553,"drunken sailor's, the",553,Gdorian,0,G dorian,1.01,farewell to milltown,accept
+dev03.m4a,190,2,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,0.992,farewell to milltown,accept
+dev03.m4a,195,4,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.054,frankenstein,accept
+dev03.m4a,200,4,553,"drunken sailor's, the",24821,Gdorian,0,G dorian,1.066,"ewe with the crooked horn, the",accept
+dev03.m4a,205,0,553,"drunken sailor's, the",18102,Gdorian,0,G dorian,1.024,"stackallen, the",accept
+dev03.m4a,210,1,553,"drunken sailor's, the",18102,Gdorian,0,G dorian,1.069,cahir's kitchen,accept
+dev03.m4a,215,3,553,"drunken sailor's, the",30531,Adorian,-2,G dorian,1.012,janine's,accept
+dev03.m4a,220,4,553,"drunken sailor's, the",30531,Adorian,-2,G dorian,1.015,cahir's kitchen,accept
+dev03.m4a,225,6,553,"drunken sailor's, the",18102,Gdorian,0,G dorian,1.046,colonel mcbain,accept
+dev03.m4a,230,9,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.104,miss susanna baird,accept
+dev03.m4a,235,9,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.121,doucet's,accept
+dev03.m4a,240,8,553,"drunken sailor's, the",54892,Gdorian,0,G dorian,1.152,dromey's fancy,accept
+dev03.m4a,245,4,553,"drunken sailor's, the",24821,Gdorian,0,G dorian,1.072,mona's,accept
+dev04.m4a,0,-5,1980,dunphy's,58450,Gmajor,2,A major,1.091,dowd's no. 9,accept
+dev04.m4a,5,-5,1980,dunphy's,40081,Gmajor,2,A major,1.05,beatrice hill's three handed,accept
+dev04.m4a,10,-3,1980,dunphy's,40081,Gmajor,2,A major,1.052,youghal quay,accept
+dev04.m4a,15,0,1980,dunphy's,56121,Gmajor,2,A major,1.066,beatrice hill's three handed,accept
+dev04.m4a,20,1,1980,dunphy's,40081,Gmajor,2,A major,1.055,"lonely fireside, the",accept
+dev04.m4a,25,-1,1980,dunphy's,1980,Gmajor,2,A major,1.006,dublin volunteers,accept
+dev04.m4a,30,-1,1980,dunphy's,1980,Gmajor,2,A major,1.002,rosemary lane,accept
+dev04.m4a,35,-1,1980,dunphy's,40081,Gmajor,2,A major,1.032,dublin volunteers,accept
+dev05.m4a,0,4,1164,far from home,14432,Amajor,-2,G major,0.957,far away from home,review
+dev05.m4a,5,5,1164,far from home,14432,Amajor,-2,G major,0.968,far away from home,accept
+dev05.m4a,10,5,1164,far from home,33572,Gmajor,0,G major,0.985,far away from home,review
+dev05.m4a,15,4,1164,far from home,33572,Gmajor,0,G major,1.019,far away from home,accept
+dev05.m4a,20,3,1164,far from home,47115,Gmajor,0,G major,1.111,far away from home,accept
+dev05.m4a,25,3,1164,far from home,47115,Gmajor,0,G major,1.145,far away from home,accept
+dev05.m4a,30,1,1164,far from home,47115,Gmajor,0,G major,1.088,far away from home,accept
+dev05.m4a,35,2,1164,far from home,47115,Gmajor,0,G major,1.052,far away from home,review
+dev05.m4a,40,5,1164,far from home,33572,Gmajor,0,G major,1.068,far away from home,accept
+dev05.m4a,45,4,1164,far from home,33572,Gmajor,0,G major,1.08,far away from home,accept
+dev05.m4a,50,5,1164,far from home,33572,Gmajor,0,G major,1.047,far away from home,accept
+dev05.m4a,55,5,1164,far from home,33572,Gmajor,0,G major,1.056,far away from home,review
+dev05.m4a,60,4,1164,far from home,14432,Amajor,-2,G major,0.93,mickey callaghan's fancy,review
+dev05.m4a,65,2,774,mickey callaghan's fancy,774,Gmajor,0,G major,1.179,you and i,accept
+dev05.m4a,70,2,774,mickey callaghan's fancy,54802,Gmajor,0,G major,1.05,you and i,accept
+dev05.m4a,75,4,774,mickey callaghan's fancy,13895,Gmajor,0,G major,0.997,you and i,accept
+dev05.m4a,80,6,774,mickey callaghan's fancy,57214,Gmajor,0,G major,0.988,john kelly's,accept
+dev05.m4a,85,6,774,mickey callaghan's fancy,54802,Gmajor,0,G major,0.996,john kelly's,accept
+dev05.m4a,90,5,774,mickey callaghan's fancy,54802,Gmajor,0,G major,1.02,john kelly's,accept
+dev05.m4a,95,4,774,mickey callaghan's fancy,54802,Gmajor,0,G major,1.024,john kelly's,accept
+dev05.m4a,100,2,774,mickey callaghan's fancy,54802,Gmajor,0,G major,0.973,you and i,accept
+dev05.m4a,105,1,774,mickey callaghan's fancy,13895,Gmajor,0,G major,1.031,you and i,accept
+dev05.m4a,110,1,774,mickey callaghan's fancy,13895,Gmajor,0,G major,1.059,you and i,accept
+dev05.m4a,115,2,774,mickey callaghan's fancy,774,Gmajor,0,G major,1.069,"estuary of the shannon, the",accept
+dev05.m4a,120,3,774,mickey callaghan's fancy,54802,Gmajor,0,G major,1.102,john kelly's,accept
+dev05.m4a,125,2,774,mickey callaghan's fancy,57214,Gmajor,0,G major,1.093,john kelly's,accept
+dev05.m4a,130,2,774,mickey callaghan's fancy,54802,Gmajor,0,G major,0.969,john kelly's,accept
+dev05.m4a,135,2,774,mickey callaghan's fancy,54802,Gmajor,0,G major,0.932,john kelly's,accept
+dev05.m4a,140,0,774,mickey callaghan's fancy,774,Gmajor,0,G major,0.935,you and i,accept
+dev05.m4a,145,-1,774,mickey callaghan's fancy,54802,Gmajor,0,G major,0.983,you and i,accept
+dev05.m4a,150,0,774,mickey callaghan's fancy,35827,Dmajor,-2,C major,0.983,you and i,accept
+dev05.m4a,155,1,774,mickey callaghan's fancy,774,Gmajor,0,G major,1.027,"worried man, the",accept
+dev05.m4a,160,1,774,mickey callaghan's fancy,54802,Gmajor,0,G major,1.04,"estuary of the shannon, the",accept
+dev05.m4a,165,1,774,mickey callaghan's fancy,57214,Gmajor,0,G major,0.976,john kelly's,accept
+dev05.m4a,170,1,774,mickey callaghan's fancy,57214,Gmajor,0,G major,0.985,john kelly's,accept
+dev05.m4a,175,1,774,mickey callaghan's fancy,54802,Gmajor,0,G major,1.044,john kelly's,accept
+dev05.m4a,180,1,774,mickey callaghan's fancy,54802,Gmajor,0,G major,1.035,john kelly's,accept
+dev05.m4a,185,-2,19225,angels candles,37800,Eminor,-2,D minor,0.6,mickey callaghan's fancy,unknown
+dev06.m4a,0,-5,1246,father newman's,37239,Gmajor,0,G major,1.012,see what you hear,accept
+dev06.m4a,5,-6,1246,father newman's,37239,Gmajor,0,G major,1.018,woodcroft lane,accept
+dev06.m4a,10,-7,1246,father newman's,22343,Gmajor,0,G major,1.124,"lighthouse, the",accept
+dev06.m4a,15,-5,1246,father newman's,22343,Gmajor,0,G major,1.032,see what you hear,review
+dev06.m4a,20,-4,1246,father newman's,37239,Gmajor,0,G major,1.022,"trip to durrow, the",accept
+dev06.m4a,25,-2,1246,father newman's,1246,Gmajor,0,G major,1.115,lady athenry,accept
+dev06.m4a,30,1,1246,father newman's,34284,Gmajor,0,G major,1.008,"old pigeon on the gate, the",review
+dev06.m4a,35,-1,1246,father newman's,34284,Gmajor,0,G major,0.961,o'rourke's feast,review
+dev06.m4a,40,-5,1246,father newman's,1246,Gmajor,0,G major,1.095,"old pigeon on the gate, the",accept
+dev06.m4a,45,-2,1246,father newman's,34284,Gmajor,0,G major,1.034,"long room at scarborough, the",accept
+dev06.m4a,50,-3,1246,father newman's,22343,Gmajor,0,G major,1.014,"blaeberry blossom, the",accept
+dev06.m4a,55,-6,1246,father newman's,22343,Gmajor,0,G major,1.062,see what you hear,accept
+dev06.m4a,60,-5,1246,father newman's,34284,Gmajor,0,G major,1.0,gan ainm,review
+dev06.m4a,65,-6,1246,father newman's,22343,Gmajor,0,G major,1.051,see what you hear,accept
+dev06.m4a,70,-8,1246,father newman's,37239,Gmajor,0,G major,0.987,"pigeon on the gate, the",accept
+dev06.m4a,75,-8,1246,father newman's,1246,Gmajor,0,G major,1.051,chinquapin hunting,accept
+dev06.m4a,80,-6,1246,father newman's,37239,Gmajor,0,G major,1.015,"old pigeon on the gate, the",accept
+dev06.m4a,85,-6,1246,father newman's,34284,Gmajor,0,G major,0.99,"blackbird from clough, the",accept
+dev06.m4a,90,-5,1246,father newman's,34284,Gmajor,0,G major,1.02,"old pigeon on the gate, the",accept
+dev07.m4a,0,-20,75,miss mcleod's,12552,Amajor,-2,G major,0.973,garrett barry's,unknown
+dev07.m4a,5,-18,26015,"sligo duke, the",55537,Gmajor,0,G major,1.039,miss mcleod's,unknown
+dev07.m4a,10,-16,3434,garrett barry's,28600,Gmajor,0,G major,1.089,miss mcleod's,review
+dev07.m4a,15,-17,3434,garrett barry's,16477,Gmajor,0,G major,1.069,miss mcleod's,review
+dev07.m4a,20,-18,26015,"sligo duke, the",55537,Gmajor,0,G major,1.098,garrett barry's,review
+dev07.m4a,25,-18,3434,garrett barry's,3434,Adorian,0,A dorian,1.028,"sligo duke, the",review
+dev07.m4a,30,-17,3434,garrett barry's,30420,Adorian,0,A dorian,1.075,"sligo duke, the",accept
+dev07.m4a,35,-16,26015,"sligo duke, the",55537,Gmajor,0,G major,1.066,garrett barry's,review
+dev07.m4a,40,-16,26015,"sligo duke, the",55537,Gmajor,0,G major,1.043,garrett barry's,review
+dev07.m4a,45,-14,3434,garrett barry's,30420,Adorian,0,A dorian,0.994,"sligo duke, the",unknown
+dev07.m4a,50,-12,75,miss mcleod's,12552,Amajor,-2,G major,1.067,garrett barry's,unknown
+dev07.m4a,55,-12,75,miss mcleod's,12552,Amajor,-2,G major,1.064,"sligo duke, the",review
+dev07.m4a,60,-12,75,miss mcleod's,12552,Amajor,-2,G major,1.066,garrett barry's,unknown
+dev07.m4a,65,-12,3434,garrett barry's,16477,Gmajor,0,G major,1.053,miss mcleod's,review
+dev07.m4a,70,-11,3434,garrett barry's,16477,Gmajor,0,G major,0.975,"sligo duke, the",unknown
+dev07.m4a,75,-11,3434,garrett barry's,16477,Gmajor,0,G major,0.987,"sligo duke, the",review
+dev07.m4a,80,-11,3434,garrett barry's,16477,Gmajor,0,G major,1.045,"sligo duke, the",review
+dev07.m4a,85,-11,3434,garrett barry's,16478,Gmajor,0,G major,1.028,"sligo duke, the",review
+dev07.m4a,90,-11,3434,garrett barry's,30420,Adorian,0,A dorian,1.01,"sligo duke, the",review
+dev08.m4a,0,-12,3599,highway to kilkenny,31349,Gmajor,0,G major,0.978,cheer up old hag,review
+dev08.m4a,5,-11,3599,highway to kilkenny,3599,Gmajor,0,G major,1.09,cheer up old hag,review
+dev08.m4a,10,-7,3599,highway to kilkenny,39264,Gmajor,0,G major,1.11,"killashandra lasses, the",accept
+dev08.m4a,15,-6,3599,highway to kilkenny,3599,Gmajor,0,G major,0.999,cheer up old hag,review
+dev08.m4a,20,-5,1693,cheer up old hag,25035,Gmajor,0,G major,1.134,highway to kilkenny,accept
+dev08.m4a,25,-6,3599,highway to kilkenny,39264,Gmajor,0,G major,1.061,cheer up old hag,review
+dev08.m4a,30,-5,3599,highway to kilkenny,39264,Gmajor,0,G major,0.973,"killashandra lasses, the",review
+dev08.m4a,35,-2,3599,highway to kilkenny,31349,Gmajor,0,G major,1.14,cheer up old hag,review
+dev08.m4a,40,-4,3599,highway to kilkenny,3599,Gmajor,0,G major,1.158,cheer up old hag,accept
+dev08.m4a,45,-4,3599,highway to kilkenny,3599,Gmajor,0,G major,1.045,cheer up old hag,accept
+dev08.m4a,50,-3,1693,cheer up old hag,25035,Gmajor,0,G major,1.114,highway to kilkenny,accept
+dev08.m4a,55,-5,1693,cheer up old hag,25035,Gmajor,0,G major,1.041,highway to kilkenny,review
+dev08.m4a,60,-5,3599,highway to kilkenny,39264,Gmajor,0,G major,0.873,pawky adam glen,review
+dev08.m4a,65,-4,3599,highway to kilkenny,3599,Gmajor,0,G major,1.082,cheer up old hag,review
+dev08.m4a,70,-4,3599,highway to kilkenny,3599,Gmajor,0,G major,1.12,cheer up old hag,accept
+dev08.m4a,75,-4,3599,highway to kilkenny,3599,Gmajor,0,G major,1.071,cheer up old hag,accept
+dev08.m4a,80,-5,1693,cheer up old hag,25035,Gmajor,0,G major,1.123,highway to kilkenny,accept
+dev08.m4a,85,-6,3599,highway to kilkenny,39264,Gmajor,0,G major,1.072,cheer up old hag,review
+dev09.m4a,0,-9,2132,jocelyn's tree,21448,Dmajor,0,D major,1.108,gig harbor,accept
+dev09.m4a,5,-7,2132,jocelyn's tree,23376,Dmajor,0,D major,1.194,jocelyn's,accept
+dev09.m4a,10,-5,2132,jocelyn's tree,23376,Dmajor,0,D major,1.226,willie jamieson's delight,accept
+dev09.m4a,15,-3,2132,jocelyn's tree,23376,Dmajor,0,D major,1.131,jocelyn's,accept
+dev09.m4a,20,-6,2132,jocelyn's tree,21448,Dmajor,0,D major,1.135,jocelyn's,review
+dev09.m4a,25,-6,25275,jocelyn's,53146,Dmajor,0,D major,1.169,jocelyn's tree,accept
+dev09.m4a,30,-7,2132,jocelyn's tree,23376,Dmajor,0,D major,1.167,jocelyn's,accept
+dev09.m4a,35,-8,2132,jocelyn's tree,21448,Dmajor,0,D major,1.224,jocelyn's,accept
+dev09.m4a,40,-8,25275,jocelyn's,53146,Dmajor,0,D major,1.171,jocelyn's tree,accept
+dev09.m4a,45,-6,25275,jocelyn's,53146,Dmajor,0,D major,1.183,jocelyn's tree,accept
+dev09.m4a,50,-6,2132,jocelyn's tree,21448,Dmajor,0,D major,1.216,jocelyn's,accept
+dev09.m4a,55,-9,2132,jocelyn's tree,21448,Dmajor,0,D major,1.128,jocelyn's,accept
+dev09.m4a,60,-7,2132,jocelyn's tree,21448,Dmajor,0,D major,1.154,jocelyn's,accept
+dev09.m4a,65,-6,2132,jocelyn's tree,21448,Dmajor,0,D major,1.131,jocelyn's,accept
+dev09.m4a,70,-5,2132,jocelyn's tree,21448,Dmajor,0,D major,0.875,"shelburne, the",unknown
+dev09.m4a,75,-4,2132,jocelyn's tree,21448,Dmajor,0,D major,1.104,gig harbor,accept
+dev09.m4a,80,-4,2132,jocelyn's tree,21448,Dmajor,0,D major,1.024,memories of sligo,accept
+dev09.m4a,85,-3,2132,jocelyn's tree,21448,Dmajor,0,D major,1.086,jocelyn's,accept
+dev09.m4a,90,-5,2132,jocelyn's tree,23376,Dmajor,0,D major,1.165,jocelyn's,accept
+dev09.m4a,95,-5,2132,jocelyn's tree,23376,Dmajor,0,D major,1.11,"rubber man, the",accept
+dev09.m4a,100,-5,2132,jocelyn's tree,23376,Dmajor,0,D major,1.126,gan ainm,accept
+dev09.m4a,105,-5,2132,jocelyn's tree,23376,Dmajor,0,D major,1.14,"man from glengarry, the",accept
+dev09.m4a,110,-4,2132,jocelyn's tree,21448,Dmajor,0,D major,1.11,jocelyn's,accept
+dev09.m4a,115,-5,2132,jocelyn's tree,21448,Dmajor,0,D major,1.072,jocelyn's,accept
+dev09.m4a,120,-6,2132,jocelyn's tree,21448,Dmajor,0,D major,1.019,jocelyn's,review
+dev10.m4a,0,-7,7938,joe cassidy's,39452,Amajor,0,A major,0.825,monvara bridge,unknown
+dev10.m4a,5,-6,7938,joe cassidy's,39452,Amajor,0,A major,0.974,"wandering minstrel, the",review
+dev10.m4a,10,-4,7938,joe cassidy's,39452,Amajor,0,A major,1.024,paddy taylor's,accept
+dev10.m4a,15,-4,7938,joe cassidy's,39452,Amajor,0,A major,0.992,"raheen, the",accept
+dev10.m4a,20,-7,7938,joe cassidy's,39452,Amajor,0,A major,0.966,bwced,review
+dev10.m4a,25,-6,7938,joe cassidy's,39452,Amajor,0,A major,1.011,horse keane's,accept
+dev10.m4a,30,-4,7938,joe cassidy's,39452,Amajor,0,A major,1.036,water under the bridge,accept
+dev10.m4a,35,-3,7938,joe cassidy's,39452,Amajor,0,A major,0.989,"sailor's, the",accept
+dev10.m4a,40,-3,5779,"mills are grinding, the",23559,Gmajor,2,A major,0.87,"virginia, the",unknown
+dev10.m4a,45,-3,5326,"thief of lochaber, the",54134,Dmajor,-5,A major,0.764,"london lasses, the",unknown
+dev10.m4a,50,-2,7938,joe cassidy's,39452,Amajor,0,A major,0.91,miller's daughter,accept
+dev10.m4a,55,-2,7938,joe cassidy's,39452,Amajor,0,A major,0.922,old as the hills,accept
+dev10.m4a,60,-4,7938,joe cassidy's,39452,Amajor,0,A major,0.9,bwced,review
+dev10.m4a,65,-4,7938,joe cassidy's,39452,Amajor,0,A major,0.92,jonny sunshine,accept
+dev10.m4a,70,-2,7938,joe cassidy's,39452,Amajor,0,A major,0.973,fanny power,accept
+dev10.m4a,75,-2,12743,goodnight ginger,21563,Amixolydian,2,B mixolydian,0.729,"mills are grinding, the",unknown
+dev10.m4a,80,-4,2,"bucks of oranmore, the",24425,Dmajor,-5,A major,0.727,skipping lambs,unknown
+dev10.m4a,85,-3,7938,joe cassidy's,39452,Amajor,0,A major,0.911,iníon ní scannláin,accept
+dev10.m4a,90,-2,7938,joe cassidy's,39452,Amajor,0,A major,0.864,anglaise,accept
+dev10.m4a,95,-3,7938,joe cassidy's,39452,Amajor,0,A major,0.921,alec menzies,accept
+dev10.m4a,100,-1,7938,joe cassidy's,39452,Amajor,0,A major,1.03,mrs. macpherson of cluny,accept
+dev10.m4a,105,1,7938,joe cassidy's,39452,Amajor,0,A major,0.993,fanny power,accept
+dev14.m4a,0,3,14838,tôn alarch,27399,Gmajor,5,C major,0.482,saileog annie,unknown
+dev14.m4a,5,5,8468,reeling on the box,8468,Gmixolydian,0,G mixolydian,0.498,"oyster wife's rant, the",unknown
+dev14.m4a,10,5,4646,paidushko horo,4646,Aminor,-2,G minor,0.552,saw ye a lassie of fifteen years,unknown
+dev14.m4a,15,4,17940,"cavalier's daughter, the",34768,Dmajor,-2,C major,0.603,dundas street,unknown
+dev14.m4a,20,5,3843,bernie oldrid's boots,3843,Gmajor,5,C major,0.607,"bishop, the",unknown
+dev14.m4a,25,6,22241,slip jig for janet,57240,Dmajor,-4,Bb major,0.59,cad e sin don te sin,unknown
+dev14.m4a,30,6,544,garrett barry's,49437,Ddorian,0,D dorian,0.663,"workhouse, the",unknown
+dev14.m4a,35,7,24664,"crow lawlors, the",51533,Dmajor,-2,C major,0.567,thunderhead,unknown
+dev14.m4a,40,6,11257,aube mauve,20754,Gmajor,0,G major,0.571,"longfield, the",unknown
+dev14.m4a,45,6,20940,old memories,41699,Edorian,5,A dorian,0.523,"mill stream, the",unknown
+dev14.m4a,50,6,2443,sept temps,2443,Cmajor,0,C major,0.567,m and m,unknown
+dev11.m4a,0,-2,2602,"spey in spate, the",54905,Dmajor,0,D major,1.123,rochelle rudolph,accept
+dev11.m4a,5,-1,2602,"spey in spate, the",57134,Dmajor,0,D major,1.097,kelly's cellars,accept
+dev11.m4a,10,-5,2602,"spey in spate, the",57134,Dmajor,0,D major,1.118,angus campbell,accept
+dev11.m4a,15,-6,2602,"spey in spate, the",54905,Dmajor,0,D major,1.161,rochelle rudolph,accept
+dev11.m4a,20,-5,2602,"spey in spate, the",2602,Dmajor,0,D major,1.125,rochelle rudolph,accept
+dev11.m4a,25,-4,2602,"spey in spate, the",57134,Dmajor,0,D major,1.058,angus campbell,review
+dev11.m4a,30,-2,2602,"spey in spate, the",57134,Dmajor,0,D major,1.003,"march of 1981, the",accept
+dev11.m4a,35,0,2602,"spey in spate, the",28004,Dmajor,0,D major,1.004,"pigot, the",review
+dev11.m4a,40,-2,2602,"spey in spate, the",57134,Dmajor,0,D major,1.099,"donegal, the",accept
+dev11.m4a,45,-1,2602,"spey in spate, the",57134,Dmajor,0,D major,1.114,carmel mahoney mulhaire,accept
+dev11.m4a,50,0,2602,"spey in spate, the",28004,Dmajor,0,D major,1.04,"pigot, the",review
+dev11.m4a,55,-3,2602,"spey in spate, the",57134,Dmajor,0,D major,0.988,jimmy linn's,review
+dev11.m4a,60,-2,2602,"spey in spate, the",54905,Dmajor,0,D major,1.081,"shetland fiddler, the",accept
+dev11.m4a,65,-1,2602,"spey in spate, the",57134,Dmajor,0,D major,1.074,angus campbell,accept
+dev11.m4a,70,-3,2602,"spey in spate, the",57134,Dmajor,0,D major,1.083,angus campbell,accept
+dev11.m4a,75,-3,2602,"spey in spate, the",57134,Dmajor,0,D major,1.145,"swan, the",accept
+dev11.m4a,80,-3,2602,"spey in spate, the",57134,Dmajor,0,D major,1.12,angus campbell,accept
+dev11.m4a,85,-1,2602,"spey in spate, the",57134,Dmajor,0,D major,1.074,"golden eagle, the",accept
+dev11.m4a,90,0,2602,"spey in spate, the",57134,Dmajor,0,D major,0.961,donald stewart the piper,accept
+dev11.m4a,95,1,2602,"spey in spate, the",57134,Dmajor,0,D major,0.988,mrs agnes ritchie,accept
+dev11.m4a,100,1,2602,"spey in spate, the",54905,Dmajor,0,D major,0.983,peter wyper's,accept
+dev12.m4a,0,-6,1843,kitty's rambles,29615,Dmajor,0,D major,1.004,"holly bush, the",accept
+dev12.m4a,5,-5,1843,kitty's rambles,15274,Dmixolydian,0,D mixolydian,1.09,"holly bush, the",accept
+dev12.m4a,10,-6,1843,kitty's rambles,15274,Dmixolydian,0,D mixolydian,1.054,"holly bush, the",accept
+dev12.m4a,15,-5,1843,kitty's rambles,15277,Dmixolydian,0,D mixolydian,1.126,"holly bush, the",accept
+dev12.m4a,20,-3,1843,kitty's rambles,29615,Dmajor,0,D major,1.096,"holly bush, the",accept
+dev12.m4a,25,-3,1843,kitty's rambles,29615,Dmajor,0,D major,1.066,"cobbler, the",accept
+dev12.m4a,30,-6,1843,kitty's rambles,1843,Dmixolydian,0,D mixolydian,1.029,"cobbler, the",accept
+dev12.m4a,35,-7,1843,kitty's rambles,15273,Dmixolydian,0,D mixolydian,1.127,banish misfortune,accept
+dev12.m4a,40,-9,1843,kitty's rambles,46507,Dmajor,0,D major,1.079,"cobbler, the",accept
+dev12.m4a,45,-9,1843,kitty's rambles,15273,Dmixolydian,0,D mixolydian,1.061,banish misfortune,accept
+dev12.m4a,50,-7,1843,kitty's rambles,15274,Dmixolydian,0,D mixolydian,0.849,banish misfortune,review
+dev12.m4a,55,-8,1843,kitty's rambles,15274,Dmixolydian,0,D mixolydian,1.062,"holly bush, the",accept
+dev12.m4a,60,-6,1843,kitty's rambles,15274,Dmixolydian,0,D mixolydian,1.026,"holly bush, the",accept
+dev12.m4a,65,-7,1843,kitty's rambles,47377,Dmixolydian,0,D mixolydian,0.998,liam,accept
+dev12.m4a,70,-3,1843,kitty's rambles,1843,Dmixolydian,0,D mixolydian,1.005,mike cooney's fancy,accept
+dev12.m4a,75,-2,1843,kitty's rambles,30586,Dmixolydian,0,D mixolydian,1.004,dermot grogan's,accept
+dev12.m4a,80,-3,1843,kitty's rambles,15277,Dmixolydian,0,D mixolydian,0.971,dermot grogan's,accept
+dev12.m4a,85,-2,1843,kitty's rambles,15273,Dmixolydian,0,D mixolydian,0.975,banish misfortune,accept
+dev12.m4a,90,-3,1843,kitty's rambles,15273,Dmixolydian,0,D mixolydian,1.054,banish misfortune,accept
+dev12.m4a,95,-2,1843,kitty's rambles,15273,Dmixolydian,0,D mixolydian,1.068,banish misfortune,accept
+dev13.m4a,0,-10,1665,la cosa mulligan,48647,Dmajor,0,D major,1.066,sarah's fiddle,accept
+dev13.m4a,5,-10,1665,la cosa mulligan,48657,Dmajor,0,D major,1.146,raise the rafters,accept
+dev13.m4a,10,-12,1665,la cosa mulligan,40757,Dmajor,0,D major,1.097,"mason's apron, the",accept
+dev13.m4a,15,-11,1665,la cosa mulligan,48647,Dmajor,0,D major,1.093,sarah's fiddle,accept
+dev13.m4a,20,-7,1665,la cosa mulligan,48647,Dmajor,0,D major,1.165,"lion, the",accept
+dev13.m4a,25,-7,1665,la cosa mulligan,48647,Dmajor,0,D major,1.148,"fiddlers' contest, the",accept
+dev13.m4a,30,-8,1665,la cosa mulligan,48647,Dmajor,0,D major,1.197,sligo creek,accept
+dev13.m4a,35,-7,1665,la cosa mulligan,48647,Dmajor,0,D major,1.132,flying squirrel,accept
+dev13.m4a,40,-6,1665,la cosa mulligan,48647,Dmajor,0,D major,1.11,"turnpike, the",accept
+dev13.m4a,45,-6,1665,la cosa mulligan,48647,Dmajor,0,D major,1.152,"thames, the",accept
+dev13.m4a,50,-6,1665,la cosa mulligan,48647,Dmajor,0,D major,1.126,"bluebell polka, the",accept
+dev13.m4a,55,-8,1665,la cosa mulligan,48647,Dmajor,0,D major,1.076,up the doheny's,accept
+dev13.m4a,60,-7,1665,la cosa mulligan,48647,Dmajor,0,D major,1.131,raise the rafters,accept
+dev13.m4a,65,-11,1665,la cosa mulligan,48647,Dmajor,0,D major,1.105,corney drew's,accept
+dev13.m4a,70,-12,1665,la cosa mulligan,48647,Dmajor,0,D major,1.145,"pigeon on the gate, the",accept
+dev13.m4a,75,-8,1665,la cosa mulligan,48647,Dmajor,0,D major,1.131,"absent-minded woman, the",accept
+dev13.m4a,80,-9,1665,la cosa mulligan,48647,Dmajor,0,D major,1.126,royal wedding,accept
+dev13.m4a,85,-8,1665,la cosa mulligan,48647,Dmajor,0,D major,1.153,clancy's fancy,accept
+dev13.m4a,90,-10,1665,la cosa mulligan,48647,Dmajor,0,D major,1.152,"fiddlers' contest, the",accept
+dev13.m4a,95,-10,1665,la cosa mulligan,48647,Dmajor,0,D major,1.134,"road to tralee, the",accept
+dev13.m4a,100,-8,1665,la cosa mulligan,48647,Dmajor,0,D major,1.113,o'connor donn's,accept
+dev13.m4a,105,-8,1665,la cosa mulligan,48647,Dmajor,0,D major,1.153,"thames, the",accept
+dev13.m4a,110,-8,1665,la cosa mulligan,48647,Dmajor,0,D major,1.103,city of savannah,accept
+dev13.m4a,115,-7,1665,la cosa mulligan,48647,Dmajor,0,D major,1.102,katie mac's,accept
+dev13.m4a,120,-6,1665,la cosa mulligan,48647,Dmajor,0,D major,1.025,"green gates, the",accept
+dev16.m4a,0,-5,8926,mrs crotty's,19778,Cmajor,2,D major,0.865,"pouca, the",review
+dev16.m4a,5,-5,8926,mrs crotty's,8926,Cmajor,2,D major,0.829,coffee bridge,review
+dev16.m4a,10,-6,8926,mrs crotty's,19778,Cmajor,2,D major,0.811,coffee bridge,unknown
+dev16.m4a,15,-5,8926,mrs crotty's,19778,Cmajor,2,D major,0.878,"pouca, the",accept
+dev16.m4a,20,-5,8926,mrs crotty's,45462,Dmajor,0,D major,0.936,"pouca, the",accept
+dev16.m4a,25,-6,8926,mrs crotty's,45462,Dmajor,0,D major,0.912,"pouca, the",review
+dev16.m4a,30,-5,8926,mrs crotty's,19778,Cmajor,2,D major,0.878,"pouca, the",review
+dev16.m4a,35,-5,9660,"pouca, the",9660,Dmajor,0,D major,0.845,mrs crotty's,unknown
+dev16.m4a,40,-5,8926,mrs crotty's,19778,Cmajor,2,D major,0.947,"pouca, the",review
+dev16.m4a,45,-5,8926,mrs crotty's,19778,Cmajor,2,D major,0.888,"arkansas traveler, the",unknown
+dev16.m4a,50,-6,8926,mrs crotty's,8926,Cmajor,2,D major,0.865,"arkansas traveler, the",unknown
+dev16.m4a,55,-6,8926,mrs crotty's,45462,Dmajor,0,D major,0.927,coffee bridge,accept
+dev16.m4a,60,-5,8926,mrs crotty's,45462,Dmajor,0,D major,0.853,"pouca, the",review
+dev16.m4a,65,-6,8926,mrs crotty's,45462,Dmajor,0,D major,0.885,"pouca, the",accept
+dev16.m4a,70,-7,8926,mrs crotty's,45462,Dmajor,0,D major,0.946,"pouca, the",accept
+dev16.m4a,75,-6,8926,mrs crotty's,19779,Dmajor,0,D major,0.849,"pouca, the",review
+dev16.m4a,80,-5,4508,"blackbird, the",17111,Dmajor,0,D major,0.823,jersey lightning,review
+dev16.m4a,85,-6,4508,"blackbird, the",53532,Dmixolydian,0,D mixolydian,0.857,"maid behind the bar, the",accept
+dev16.m4a,90,-6,4508,"blackbird, the",17110,Dmajor,0,D major,0.913,"blackbird - joe derrane, the",accept
+dev16.m4a,95,-6,4508,"blackbird, the",17110,Dmajor,0,D major,0.914,"green lady, the",accept
+dev16.m4a,100,-5,4508,"blackbird, the",36690,Dmixolydian,0,D mixolydian,0.974,"handsome brothers, the",accept
+dev16.m4a,105,-5,4508,"blackbird, the",17111,Dmajor,0,D major,0.949,"handsome brothers, the",accept
+dev16.m4a,110,-5,4508,"blackbird, the",17111,Dmajor,0,D major,0.887,bath road,accept
+dev16.m4a,115,-6,4508,"blackbird, the",17110,Dmajor,0,D major,0.917,bath road,accept
+dev16.m4a,120,-7,4508,"blackbird, the",17110,Dmajor,0,D major,0.896,or are we dancers?,accept
+dev16.m4a,125,-6,4508,"blackbird, the",17110,Dmajor,0,D major,0.878,by golly,accept
+dev16.m4a,130,-6,4508,"blackbird, the",17110,Dmajor,0,D major,0.911,"handsome brothers, the",accept
+dev16.m4a,135,-7,4508,"blackbird, the",17110,Dmajor,0,D major,0.95,"wexford lasses, the",accept
+dev16.m4a,140,-9,4508,"blackbird, the",17111,Dmajor,0,D major,0.999,ask my father,accept
+dev16.m4a,145,-11,4508,"blackbird, the",17111,Dmajor,0,D major,1.009,ask my father,accept
+dev16.m4a,150,-9,4508,"blackbird, the",17110,Dmajor,0,D major,1.026,a night to remember,accept
+dev16.m4a,155,-9,4508,"blackbird, the",17110,Dmajor,0,D major,1.031,paddy fahey's,accept
+dev16.m4a,160,-9,4508,"blackbird, the",17110,Dmajor,0,D major,1.067,"rambling pitchfork, the",accept
+dev16.m4a,165,-8,4508,"blackbird, the",17110,Dmajor,0,D major,1.019,by golly,accept
+dev16.m4a,170,-9,4508,"blackbird, the",17111,Dmajor,0,D major,0.989,david adams,accept
+dev16.m4a,175,-8,4508,"blackbird, the",17111,Dmajor,0,D major,0.94,bath road,accept
+dev16.m4a,180,-7,4508,"blackbird, the",17110,Dmajor,0,D major,1.011,"blackbird - joe derrane, the",accept
+dev16.m4a,185,-6,4508,"blackbird, the",17110,Dmajor,0,D major,1.01,by golly,accept
+dev16.m4a,190,-6,4508,"blackbird, the",17110,Dmajor,0,D major,1.02,welcome the stranger,accept
+dev16.m4a,195,-6,4508,"blackbird, the",17110,Dmajor,0,D major,1.033,water under the keel,accept
+dev16.m4a,200,-7,4508,"blackbird, the",17111,Dmajor,0,D major,0.934,"contrary, the",accept
+dev16.m4a,205,-9,881,isabela blackley,14062,Amajor,5,D major,0.541,sting in the tale,unknown
+dev16.m4a,210,7,4650,"black squirrels of letchworth, the",4650,Dmajor,5,G major,0.371,in memory of coleman,unknown
+dev16.m4a,215,0,5678,flee as a bird,5678,Gmajor,1,Ab major,0.41,"brexit, the",unknown
+dev16.m4a,220,1,2998,"hills of tara, the",16152,Gmajor,5,C major,0.406,an gasúr fiosrach,unknown
+dev16.m4a,225,-4,2935,ballykeale,45399,Gmixolydian,-2,F mixolydian,0.423,"blackbird, the",unknown
+dev16.m4a,230,-6,21167,strasby,42223,Dmajor,5,G major,0.427,grannie's,unknown
+dev16.m4a,235,0,8132,coilsfield house,21067,Gmajor,5,C major,0.395,kitty in the lane,unknown
+dev16.m4a,240,-2,14451,mandy murray's,26556,Aminor,0,A minor,0.389,"hole in the hedge, the",unknown
+dev16.m4a,245,0,12048,"golden vale, the",12048,Dmajor,1,Eb major,0.373,jocelyn's tree,unknown
+dev16.m4a,250,-5,1097,"sailor's, the",14340,Gmajor,-5,D major,0.347,clee hill,unknown
+dev16.m4a,255,-8,1716,"red-haired lass, the",38292,Amajor,-5,E major,0.341,"swan, the",unknown
+dev16.m4a,260,-4,13645,mr and mrs alec ross,24204,Dmajor,0,D major,0.401,retour des hirondelles,unknown
+dev16.m4a,265,-5,18047,denny's air,35106,Gmajor,5,C major,0.393,"new mown meadows, the",unknown
+dev16.m4a,270,2,4261,henchey's delight,16981,Gmajor,3,Bb major,0.405,"trip to mullagh, the",unknown
+dev16.m4a,275,4,8531,montgomery bell,56827,Gmajor,0,G major,0.365,smith o' couster,unknown
+dev16.m4a,280,0,6660,o cabalo azul,31364,Dminor,2,E minor,0.362,john morris rankin's,unknown
+dev17.m4a,0,-3,5382,"locomotive, the",17561,Dmajor,0,D major,0.777,bean an tí ar lár,unknown
+dev17.m4a,5,-2,5382,"locomotive, the",17561,Dmajor,0,D major,0.979,haste to the wedding,accept
+dev17.m4a,10,-6,5382,"locomotive, the",17561,Dmajor,0,D major,1.019,gan ainm,accept
+dev17.m4a,15,-5,5382,"locomotive, the",17561,Dmajor,0,D major,0.942,"sliabh bloom, the",review
+dev17.m4a,20,-4,5382,"locomotive, the",17561,Dmajor,0,D major,1.014,"orange and blue, the",accept
+dev17.m4a,25,-5,5382,"locomotive, the",17561,Dmajor,0,D major,1.021,"duke of york troops, the",accept
+dev17.m4a,30,-8,5382,"locomotive, the",17561,Dmajor,0,D major,0.984,skelton's,accept
+dev17.m4a,35,-8,5382,"locomotive, the",17561,Dmajor,0,D major,0.993,barney conlon's,accept
+dev17.m4a,40,-7,5382,"locomotive, the",17561,Dmajor,0,D major,1.007,"silver vale, the",accept
+dev17.m4a,45,-6,5382,"locomotive, the",17561,Dmajor,0,D major,1.002,bob mcquillan's,accept
+dev17.m4a,50,-7,5382,"locomotive, the",17561,Dmajor,0,D major,0.926,rochelle rudolph,review
+dev17.m4a,55,-6,5382,"locomotive, the",17561,Dmajor,0,D major,0.907,tim o'leary's,review
+dev17.m4a,60,-5,5382,"locomotive, the",17561,Dmajor,0,D major,0.953,gan ainm,accept
+dev17.m4a,65,-6,5382,"locomotive, the",17561,Dmajor,0,D major,0.981,millbrae,accept
+dev17.m4a,70,-5,5382,"locomotive, the",17561,Dmajor,0,D major,0.88,"orange and blue, the",review
+dev17.m4a,75,-6,5382,"locomotive, the",17561,Dmajor,0,D major,0.957,lynch's,accept
+dev17.m4a,80,-6,5382,"locomotive, the",17561,Dmajor,0,D major,1.017,skelton's,accept
+dev17.m4a,85,-5,5382,"locomotive, the",17561,Dmajor,0,D major,1.044,"gay gordons, the",accept
+dev17.m4a,90,-4,5382,"locomotive, the",17561,Dmajor,0,D major,0.993,"cliffs, the",accept
+dev17.m4a,95,-3,5382,"locomotive, the",17561,Dmajor,0,D major,1.001,hogan's pass,accept
+dev18.m4a,0,-8,4045,lavin's favourite,4045,Dmajor,0,D major,0.854,paddy sean nancy's,review
+dev18.m4a,5,-10,4045,lavin's favourite,4045,Dmajor,0,D major,0.951,walter sammon's grandmother,accept
+dev18.m4a,10,-10,4045,lavin's favourite,4045,Dmajor,0,D major,0.927,walter sammon's grandmother,accept
+dev18.m4a,15,-9,4045,lavin's favourite,16865,Dmajor,0,D major,0.886,mick o'connor's choice,accept
+dev18.m4a,20,-9,4045,lavin's favourite,4045,Dmajor,0,D major,0.908,mairtin o'connor's,accept
+dev18.m4a,25,-8,4045,lavin's favourite,4045,Dmajor,0,D major,0.908,walter sammon's grandmother,accept
+dev18.m4a,30,-5,4045,lavin's favourite,16865,Dmajor,0,D major,0.841,mick o'connor's choice,accept
+dev18.m4a,35,-5,4045,lavin's favourite,4045,Dmajor,0,D major,0.765,"rambling cat, the",review
+dev18.m4a,40,-5,4045,lavin's favourite,4222,Dmajor,0,D major,0.863,walter sammon's grandmother,accept
+dev18.m4a,45,-5,4045,lavin's favourite,16865,Dmajor,0,D major,0.843,mick o'connor's choice,accept
+dev18.m4a,50,-6,4045,lavin's favourite,16865,Dmajor,0,D major,0.799,"rambling cat, the",review
+dev18.m4a,55,-7,4045,lavin's favourite,4222,Dmajor,0,D major,0.861,"towers of mt. cootha, the",accept
+dev18.m4a,60,-7,4045,lavin's favourite,4045,Dmajor,0,D major,0.811,walter sammon's grandmother,accept
+dev18.m4a,65,-8,4045,lavin's favourite,4045,Dmajor,0,D major,0.535,walter sammon's grandmother,review
+dev18.m4a,70,-9,2816,"doonagore, the",45291,Gmajor,0,G major,0.532,"floating crowbar, the",unknown
+dev18.m4a,75,-9,2816,"doonagore, the",45291,Gmajor,0,G major,0.677,"mill stream, the",review
+dev18.m4a,80,-5,2816,"doonagore, the",45291,Gmajor,0,G major,0.779,"mother and child, the",accept
+dev18.m4a,85,-3,2816,"doonagore, the",35275,Gmajor,0,G major,0.871,"pretty girls of mayo, the",accept
+dev18.m4a,90,-5,2816,"doonagore, the",35275,Gmajor,0,G major,0.858,new shoe maneuver,accept
+dev18.m4a,95,-6,2816,"doonagore, the",35275,Gmajor,0,G major,0.74,"flowing bowl, the",accept
+dev18.m4a,100,-6,2816,"doonagore, the",45291,Gmajor,0,G major,0.662,kilty town,review
+dev18.m4a,105,-7,2816,"doonagore, the",45291,Gmajor,0,G major,0.667,tienside cottage,review
+dev18.m4a,110,-5,2816,"doonagore, the",45291,Gmajor,0,G major,0.617,waiting for the dawn,review
+dev18.m4a,115,-5,2816,"doonagore, the",16020,Gmajor,0,G major,0.687,"pretty girls of mayo, the",accept
+dev18.m4a,120,-3,2816,"doonagore, the",35275,Gmajor,0,G major,0.782,"boy in the boat, the",accept
+dev18.m4a,125,-3,2816,"doonagore, the",35275,Gmajor,0,G major,0.78,"pretty girls of mayo, the",accept
+dev18.m4a,130,-5,2816,"doonagore, the",2816,Gmajor,0,G major,0.681,johnny allen's,review
+dev18.m4a,135,-6,1523,"culfadda, the",15114,Gmajor,5,C major,0.609,greig's pipes,unknown
+dev18.m4a,140,-6,345,"lilting fisherman, the",345,Cmajor,0,C major,0.794,"siege of ennis, the",accept
+dev18.m4a,145,-4,345,"lilting fisherman, the",13147,Gmajor,0,G major,0.783,"siege of ennis, the",accept
+dev18.m4a,150,-5,345,"lilting fisherman, the",39105,Amajor,3,C major,0.746,"croppies' march, the",review
+dev18.m4a,155,-5,345,"lilting fisherman, the",39105,Amajor,3,C major,0.684,"croppies' march, the",review
+dev18.m4a,160,-2,7038,walking in the parlor,18631,Dmajor,5,G major,0.711,tommy coen's,unknown
+dev18.m4a,165,0,345,"lilting fisherman, the",345,Cmajor,0,C major,0.776,"nine points of roguery, the",review
+dev18.m4a,170,-1,345,"lilting fisherman, the",13147,Gmajor,0,G major,0.741,harvest moon,review
+dev18.m4a,175,0,345,"lilting fisherman, the",13146,Cmajor,0,C major,0.787,"croppies' march, the",review
+dev18.m4a,180,0,11426,you can call me big al,11426,Gmajor,5,C major,0.633,deer in the headlights,unknown
+dev18.m4a,185,0,15614,mickie murphy,29289,Dmajor,-2,C major,0.665,seán buí,unknown
+dev18.m4a,190,-1,345,"lilting fisherman, the",13145,Cmajor,0,C major,0.762,"croppies' march, the",accept
+dev18.m4a,195,-1,345,"lilting fisherman, the",13147,Gmajor,0,G major,0.757,pat's,accept
+dev18.m4a,200,1,345,"lilting fisherman, the",345,Cmajor,0,C major,0.787,old john's,accept
+dev18.m4a,205,-2,345,"lilting fisherman, the",48911,Cmajor,0,C major,0.632,"boys of laois, the",review
+dev18.m4a,210,-14,58,"lads of laois, the",46338,Edorian,0,E dorian,0.718,downy in a tree,review
+dev18.m4a,215,-14,58,"lads of laois, the",24068,Eminor,0,E minor,0.819,downy in a tree,accept
+dev18.m4a,220,-8,58,"lads of laois, the",46338,Edorian,0,E dorian,0.816,downy in a tree,accept
+dev18.m4a,225,-4,58,"lads of laois, the",46338,Edorian,0,E dorian,0.742,"return to miltown, the",accept
+dev18.m4a,230,-3,58,"lads of laois, the",10577,Edorian,0,E dorian,0.836,ferry,accept
+dev18.m4a,235,-5,58,"lads of laois, the",10577,Edorian,0,E dorian,0.757,"glen of aherlow, the",accept
+dev18.m4a,240,-9,58,"lads of laois, the",49072,Eminor,0,E minor,0.668,downy in a tree,review
+dev18.m4a,245,-9,58,"lads of laois, the",10577,Edorian,0,E dorian,0.812,downy in a tree,accept
+dev18.m4a,250,-6,58,"lads of laois, the",41136,Eminor,0,E minor,0.705,downy in a tree,review
+dev18.m4a,255,-3,58,"lads of laois, the",46338,Edorian,0,E dorian,0.766,balfour road,accept
+dev18.m4a,260,-2,58,"lads of laois, the",46338,Edorian,0,E dorian,0.751,annie may chisholm's,accept
+dev18.m4a,265,-2,58,"lads of laois, the",58,Eminor,0,E minor,0.692,eddie moloney's favourite,accept
+dev18.m4a,270,-4,58,"lads of laois, the",56498,Eminor,0,E minor,0.599,"killavil, the",review
+dev18.m4a,275,-5,58,"lads of laois, the",10577,Edorian,0,E dorian,0.742,downy in a tree,review
+dev18.m4a,280,-5,58,"lads of laois, the",12499,Edorian,0,E dorian,0.726,downy in a tree,review
+dev18.m4a,285,-5,58,"lads of laois, the",12499,Edorian,0,E dorian,0.61,"siege of ennis, the",unknown
+dev18.m4a,290,-4,58,"lads of laois, the",46338,Edorian,0,E dorian,0.588,47 upper hillsborough,review
+dev18.m4a,295,-2,58,"lads of laois, the",24068,Eminor,0,E minor,0.702,captain lachlan macphail of tiree,review
+dev18.m4a,300,-3,58,"lads of laois, the",49072,Eminor,0,E minor,0.618,cooley's,review
+dev18.m4a,305,-5,3786,rodney's glory,21391,Adorian,-5,E dorian,0.484,cór an earraigh,unknown
+dev18.m4a,310,6,5363,"birthday, the",5363,Gdorian,0,G dorian,0.375,nar dagsmilda kjem,unknown
+dev18.m4a,315,0,3732,"banks of the shannon, the",3732,Fmajor,-5,C major,0.396,"small hills of offaly, the",unknown
+dev18.m4a,320,-1,14611,grötvalsen,26927,Gmajor,5,C major,0.436,mixed blooms,unknown
+dev18.m4a,325,8,418,ievan polkka,35528,Eminor,-2,D minor,0.37,flat cap,unknown
+dev18.m4a,330,4,13283,up wi eli eli,29770,Amixolydian,0,A mixolydian,0.403,will you come home with me?,unknown
+dev19.m4a,0,-11,1370,bean an tí ar lár,14723,Dmajor,0,D major,0.992,astro's rough day,accept
+dev19.m4a,5,-10,1370,bean an tí ar lár,54715,Gmajor,-5,D major,1.111,alex and angie,accept
+dev19.m4a,10,-7,1370,bean an tí ar lár,54715,Gmajor,-5,D major,1.064,ballymagovern fair,accept
+dev19.m4a,15,-7,1370,bean an tí ar lár,14722,Dmajor,0,D major,1.038,life let us cherish,accept
+dev19.m4a,20,-11,1370,bean an tí ar lár,14723,Dmajor,0,D major,0.799,oya's,unknown
+dev19.m4a,25,-13,1370,bean an tí ar lár,14723,Dmajor,0,D major,0.917,valse des jouets,accept
+dev19.m4a,30,-11,1370,bean an tí ar lár,1370,Dmajor,0,D major,1.0,alex and angie,accept
+dev19.m4a,35,-8,1370,bean an tí ar lár,54715,Gmajor,-5,D major,1.003,captain john's,accept
+dev19.m4a,40,-11,1370,bean an tí ar lár,14723,Dmajor,0,D major,0.789,"star and the green stone, the",unknown
+dev20.m4a,0,-1,3996,hughie travers',29174,Adorian,0,A dorian,0.886,"hills of coore, the",accept
+dev20.m4a,5,-3,3996,hughie travers',50569,Adorian,0,A dorian,0.857,"swallow's tail, the",accept
+dev20.m4a,10,1,3996,hughie travers',50456,Adorian,0,A dorian,0.729,liam archie,review
+dev20.m4a,15,3,3996,hughie travers',50456,Adorian,0,A dorian,0.728,mother's delight,review
+dev20.m4a,20,0,3996,hughie travers',29170,Adorian,0,A dorian,0.911,"new mown meadows, the",accept
+dev20.m4a,25,0,3996,hughie travers',29170,Adorian,0,A dorian,0.97,seán mháire mhicilín,accept
+dev20.m4a,30,0,3996,hughie travers',50569,Adorian,0,A dorian,1.01,"new mown meadows, the",accept
+dev20.m4a,35,-2,3996,hughie travers',29174,Adorian,0,A dorian,0.91,"bunch of green rushes, the",accept
+dev20.m4a,40,-3,3996,hughie travers',50569,Adorian,0,A dorian,0.829,"swallow's tail, the",accept
+dev20.m4a,45,-3,3996,hughie travers',50569,Adorian,0,A dorian,0.826,"new mown meadows, the",accept
+dev20.m4a,50,-2,3996,hughie travers',50456,Adorian,0,A dorian,0.859,"new mown meadows, the",accept
+dev20.m4a,55,-1,3996,hughie travers',29170,Adorian,0,A dorian,0.913,"new mown meadows, the",accept
+dev20.m4a,60,-2,3996,hughie travers',50569,Adorian,0,A dorian,0.976,"new mown meadows, the",accept
+dev20.m4a,65,0,3996,hughie travers',50569,Adorian,0,A dorian,0.91,"new mown meadows, the",accept
+dev20.m4a,70,1,3996,hughie travers',29174,Adorian,0,A dorian,0.844,"mountain top, the",accept
+dev20.m4a,75,1,3996,hughie travers',29174,Adorian,0,A dorian,0.893,"hunter's purse, the",accept
+dev20.m4a,80,1,3996,hughie travers',50569,Adorian,0,A dorian,0.916,"hunter's purse, the",accept
+dev20.m4a,85,-2,3996,hughie travers',29174,Adorian,0,A dorian,0.77,"dickeystown hop, the",review
+dev20.m4a,90,-3,179,alice's,41538,Aminor,-5,E minor,0.893,out on the ocean,accept
+dev20.m4a,95,-2,179,alice's,34594,Bminor,5,E minor,1.003,tom byrne's,accept
+dev20.m4a,100,-2,179,alice's,34594,Bminor,5,E minor,0.999,thompson's,accept
+dev20.m4a,105,0,179,alice's,29547,Aminor,-5,E minor,1.048,sonny's return,accept
+dev20.m4a,110,1,179,alice's,34594,Bminor,5,E minor,1.005,larry redican's bow,accept
+dev20.m4a,115,-1,179,alice's,29547,Aminor,-5,E minor,0.908,lizzy in the lowground,accept
+dev20.m4a,120,-5,179,alice's,54990,Aminor,-5,E minor,0.942,lizzy in the lowground,accept
+dev20.m4a,125,-5,179,alice's,55736,Eminor,0,E minor,0.878,tom byrne's,review
+dev20.m4a,130,-2,179,alice's,55736,Eminor,0,E minor,1.006,mike hobin's,accept
+dev20.m4a,135,-3,179,alice's,29547,Aminor,-5,E minor,0.994,marcha nupcial de chorín el llagareru,accept
+dev20.m4a,140,-4,179,alice's,54990,Aminor,-5,E minor,0.8,"killavil fancy, the",review
+dev20.m4a,145,-4,179,alice's,179,Eminor,0,E minor,1.004,dancing with mrs. white,accept
+dev20.m4a,150,-5,179,alice's,29547,Aminor,-5,E minor,1.018,"key of english, the",accept
+dev20.m4a,155,-5,179,alice's,29547,Aminor,-5,E minor,1.036,touching cloth,accept
+dev20.m4a,160,-4,179,alice's,34594,Bminor,5,E minor,1.084,sonny's return,accept
+dev20.m4a,165,-2,179,alice's,34594,Bminor,5,E minor,0.955,larry redican's bow,accept
+dev20.m4a,170,-3,179,alice's,55736,Eminor,0,E minor,0.886,our little robin,review
+dev20.m4a,175,-6,179,alice's,55736,Eminor,0,E minor,0.986,tom byrne's,accept
+dev20.m4a,180,-5,179,alice's,54990,Aminor,-5,E minor,0.949,tom byrne's,accept
+dev20.m4a,185,-1,179,alice's,34594,Bminor,5,E minor,0.982,millenium ceilihouse,accept
+dev20.m4a,190,-2,179,alice's,34594,Bminor,5,E minor,0.968,larry redican's bow,accept
+dev20.m4a,195,-1,370,jenny's welcome to charlie,24754,Ddorian,-5,A dorian,0.716,muireann's,unknown
+dev20.m4a,200,0,1365,"blackberry blossom, the",53413,Gmajor,0,G major,0.87,"blackberry blossom, the",unknown
+dev20.m4a,205,0,1365,"blackberry blossom, the",53413,Gmajor,0,G major,0.826,"blackberry blossom, the",unknown
+dev20.m4a,210,2,370,jenny's welcome to charlie,24754,Ddorian,-5,A dorian,0.74,o'mahony's,unknown
+dev20.m4a,215,2,370,jenny's welcome to charlie,24754,Ddorian,-5,A dorian,0.725,follow me up,unknown
+dev20.m4a,220,2,1365,"blackberry blossom, the",50250,Gmajor,0,G major,0.804,"blackberry blossom, the",review
+dev20.m4a,225,5,24766,loch carron,51751,Amixolydian,0,A mixolydian,0.764,"maids of mount kisco, the",unknown
+dev20.m4a,230,4,7511,"blackberry blossom, the",7511,Adorian,0,A dorian,0.767,jenny's welcome to charlie,unknown
+dev20.m4a,235,1,1365,"blackberry blossom, the",50250,Gmajor,0,G major,0.905,"blackberry blossom, the",review
+dev20.m4a,240,-1,1365,"blackberry blossom, the",50250,Gmajor,0,G major,0.754,larry's favourite,unknown
+dev20.m4a,245,0,1619,"limestone rock, the",34303,Gmajor,0,G major,0.712,"caucus, the",unknown
+dev20.m4a,250,3,7511,"blackberry blossom, the",36962,Gmajor,0,G major,0.759,"fairy, the",unknown
+dev20.m4a,255,-1,1365,"blackberry blossom, the",53413,Gmajor,0,G major,0.825,"blackberry blossom, the",unknown
+dev20.m4a,260,-2,1365,"blackberry blossom, the",44536,Gmajor,0,G major,0.818,"blackberry blossom, the",unknown
+dev20.m4a,265,2,21442,paddy jones',42824,Dmajor,5,G major,0.751,three steps forward,unknown
+dev20.m4a,270,0,1365,"blackberry blossom, the",50250,Gmajor,0,G major,0.855,"blackberry blossom, the",unknown
+dev20.m4a,275,-1,1365,"blackberry blossom, the",53413,Gmajor,0,G major,0.809,"dark island, the",unknown
+dev20.m4a,280,1,569,kitty in the lane,44904,Ddorian,-5,A dorian,0.7,mckenna's,unknown
+dev20.m4a,285,-2,1730,"humours of carrigaholt, the",15154,Gmajor,-5,D major,0.8,patsy campbell,unknown
+dev20.m4a,290,-2,1730,"humours of carrigaholt, the",45975,Dmajor,0,D major,0.92,patsy campbell,accept
+dev20.m4a,295,0,1730,"humours of carrigaholt, the",45969,Dmajor,0,D major,0.912,washington's,review
+dev20.m4a,300,1,1730,"humours of carrigaholt, the",15154,Gmajor,-5,D major,0.776,patsy campbell,unknown
+dev20.m4a,305,1,1730,"humours of carrigaholt, the",15154,Gmajor,-5,D major,1.011,patsy campbell,review
+dev20.m4a,310,1,1730,"humours of carrigaholt, the",45975,Dmajor,0,D major,0.974,patsy campbell,accept
+dev20.m4a,315,1,1356,soldier's joy,1356,Dmajor,0,D major,0.793,"humours of carrigaholt, the",unknown
+dev20.m4a,320,0,14160,patsy campbell,31377,Gmajor,-5,D major,0.871,"humours of carrigaholt, the",unknown
+dev20.m4a,325,-1,1730,"humours of carrigaholt, the",45975,Dmajor,0,D major,1.033,patsy campbell,accept
+dev20.m4a,330,2,1730,"humours of carrigaholt, the",45969,Dmajor,0,D major,0.954,soldier's joy,accept
+dev20.m4a,335,3,1730,"humours of carrigaholt, the",15154,Gmajor,-5,D major,0.843,patsy campbell,unknown
+dev20.m4a,340,1,1730,"humours of carrigaholt, the",15154,Gmajor,-5,D major,1.075,patsy campbell,accept
+dev20.m4a,345,0,1730,"humours of carrigaholt, the",22867,Dmajor,0,D major,0.98,patsy campbell,accept
+dev20.m4a,350,1,7715,rochdale coconut dance,19086,Gmajor,-5,D major,0.744,soldier's joy,unknown
+dev20.m4a,355,1,768,roaring water,48691,Dmixolydian,0,D mixolydian,0.698,"mountain, the",unknown
+dev20.m4a,360,0,3615,i'm waiting for you,24071,Gmajor,0,G major,0.897,billy thom's,accept
+dev20.m4a,365,0,3615,i'm waiting for you,21468,Gmajor,0,G major,0.947,one more for the road,accept
+dev20.m4a,370,1,3615,i'm waiting for you,21468,Gmajor,0,G major,0.917,roaring water,accept
+dev20.m4a,375,2,3615,i'm waiting for you,24071,Gmajor,0,G major,0.912,sleepy ned of newport,accept
+dev20.m4a,380,2,3615,i'm waiting for you,24071,Gmajor,0,G major,0.825,"steel, the",review
+dev20.m4a,385,1,3615,i'm waiting for you,41533,Gmajor,0,G major,0.719,albert house,unknown
+dev20.m4a,390,0,3615,i'm waiting for you,21468,Gmajor,0,G major,0.741,"college groves, the",unknown
+dev20.m4a,395,1,3615,i'm waiting for you,24071,Gmajor,0,G major,0.804,"lilies in the field, the",review
+dev20.m4a,400,1,3615,i'm waiting for you,24071,Gmajor,0,G major,0.84,"convenience, the",review
+dev20.m4a,405,0,3615,i'm waiting for you,24071,Gmajor,0,G major,0.809,lakewood,review
+dev20.m4a,410,-1,3615,i'm waiting for you,24071,Gmajor,0,G major,0.858,"pounding, the",accept
+dev20.m4a,415,1,3615,i'm waiting for you,24071,Gmajor,0,G major,0.828,"return to dillingham, the",accept
+dev20.m4a,420,1,3615,i'm waiting for you,41533,Gmajor,0,G major,0.702,gammal polska från tusby,unknown
+dev20.m4a,425,0,3615,i'm waiting for you,24071,Gmajor,0,G major,0.756,"college groves, the",review
+dev20.m4a,430,3,3615,i'm waiting for you,24071,Gmajor,0,G major,0.82,"broken bridge, the",accept
+dev20.m4a,435,5,3615,i'm waiting for you,24071,Gmajor,0,G major,0.739,bouzouki player's nightmare,review
+dev20.m4a,440,3,3615,i'm waiting for you,24071,Gmajor,0,G major,0.751,catharsis,review
+dev20.m4a,445,-2,3615,i'm waiting for you,24071,Gmajor,0,G major,0.846,pirrie wirrie,accept
+dev20.m4a,450,-1,3615,i'm waiting for you,24071,Gmajor,0,G major,0.823,seamus o kane's,accept
+dev20.m4a,455,-1,3615,i'm waiting for you,24071,Gmajor,0,G major,0.708,"humours of carrigaholt, the",review
+dev20.m4a,460,-4,1443,o'connell's trip to parliament,53525,Dmajor,0,D major,0.808,"humours of carrigaholt, the",review
+dev20.m4a,465,-2,1443,o'connell's trip to parliament,46880,Dmajor,0,D major,1.017,"dark girl in blue, the",accept
+dev20.m4a,470,3,1443,o'connell's trip to parliament,46880,Dmajor,0,D major,0.913,gan ainm,accept
+dev20.m4a,475,1,13204,liam o'flynn's,30937,Gmajor,-5,D major,0.719,father o'grady's visit to bocca,unknown
+dev20.m4a,480,1,1443,o'connell's trip to parliament,46880,Dmajor,0,D major,0.923,by golly,accept
+dev20.m4a,485,3,1443,o'connell's trip to parliament,51324,Dmajor,0,D major,0.853,"old monaghan twig, the",accept
+dev20.m4a,490,3,8695,"new leaf, the",8695,Amajor,5,D major,0.642,late night at kincraigie,unknown
+dev20.m4a,495,3,14160,patsy campbell,31377,Gmajor,-5,D major,0.705,o'connell's trip to parliament,unknown
+dev20.m4a,500,1,1443,o'connell's trip to parliament,53525,Dmajor,0,D major,0.895,"old monaghan twig, the",accept
+dev20.m4a,505,1,18958,"road to ballydehob, the",37159,Gmajor,-5,D major,0.68,dougie mcdonald's,unknown
+dev20.m4a,510,1,15375,"merry merchant, the",28727,Dmajor,0,D major,0.67,johnny allen's,unknown
+dev20.m4a,515,0,1443,o'connell's trip to parliament,51324,Dmajor,0,D major,0.785,liam o'flynn's,review
+dev20.m4a,520,2,1443,o'connell's trip to parliament,46880,Dmajor,0,D major,0.787,dougie mcdonald's,review
+dev20.m4a,525,3,1443,o'connell's trip to parliament,46880,Dmajor,0,D major,0.685,colonel rodgers' favourite,unknown
+dev20.m4a,530,1,1443,o'connell's trip to parliament,46880,Dmajor,0,D major,0.752,liam o'flynn's,unknown
+dev20.m4a,535,0,1443,o'connell's trip to parliament,46880,Dmajor,0,D major,0.819,"rolling waves, the",accept
+dev20.m4a,540,0,1443,o'connell's trip to parliament,48540,Dmajor,0,D major,0.721,jockey lay up in the hay loft,unknown
+dev20.m4a,545,-2,12993,"blueberry ball, the",22339,Gmajor,-5,D major,0.631,mrs. anderson's wedding,unknown
+dev20.m4a,550,-2,10587,"rubber band, the",43931,Dmajor,-4,Bb major,0.475,a redbreast's tweet,unknown
+dev20.m4a,555,25,650,xesus & felicia,650,Bminor,-4,G minor,0.38,"quilty, the",unknown
+dev20.m4a,560,23,1040,sheila coyle's,1040,Dmajor,1,Eb major,0.377,"new found out, the",unknown
+dev20.m4a,565,43,590,cherish the ladies,23844,Dmajor,-2,C major,0.387,"white winged diver, the",unknown
+dev20.m4a,570,35,13464,"pumpherston, the",33322,Gminor,0,G minor,0.406,"dhow, the",unknown
+dev20.m4a,575,38,12156,"trip to cultra, the",12156,Amajor,6,Eb major,0.368,"new high level, the",unknown

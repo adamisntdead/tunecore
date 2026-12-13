@@ -1,0 +1,133 @@
+{
+  "external": {
+    "files": 15,
+    "notes": 5873,
+    "predicted": 6825,
+    "matches": 4727,
+    "micro": 0.7445266971176563,
+    "precision": 0.6926007326007326,
+    "recall": 0.804869742891197,
+    "macro": 0.7700183730608429,
+    "top1": 110,
+    "windows": 110,
+    "exact": 15,
+    "absent_calls": 0
+  },
+  "exercises": {
+    "n": 24,
+    "shift": 24,
+    "aabb": 24,
+    "clean": 24,
+    "mixed": 15,
+    "mixed_top3": 20
+  },
+  "development": {
+    "n": 20,
+    "seconds": 3261.93,
+    "events": 21402,
+    "windows": 622,
+    "accepts": 20,
+    "hypotheses": 29,
+    "candidates": 350
+  },
+  "case": {
+    "median_ms": 45.0,
+    "max_ms": 130,
+    "order": "AABBCCAABBCC"
+  },
+  "jig": {
+    "n": 480,
+    "v6_hit": 238,
+    "v7_hit": 416,
+    "v6_extra": 249,
+    "v7_extra": 1
+  },
+  "drift": {
+    "n": 360,
+    "v6_hit": 147,
+    "v7_hit": 234,
+    "v6_extra": 116,
+    "v7_extra": 18
+  },
+  "gestures": {
+    "roll": [
+      106,
+      117,
+      160
+    ],
+    "cut": [
+      119,
+      153,
+      160
+    ],
+    "treble": [
+      106,
+      131,
+      160
+    ],
+    "triplet": [
+      110,
+      114,
+      160
+    ]
+  },
+  "historical": {
+    "matcher": 110,
+    "folkfriend": 96,
+    "tp_proxy": 68
+  },
+  "auto0": {
+    "n": 30,
+    "gain": -0.075,
+    "wins": 12
+  },
+  "anchor0": {
+    "n": 30,
+    "gain": 1.789,
+    "wins": 27
+  },
+  "auto6": {
+    "n": 30,
+    "gain": 0.573,
+    "wins": 24
+  },
+  "anchor6": {
+    "n": 30,
+    "gain": 1.42,
+    "wins": 24
+  },
+  "fresh_present": {
+    "n": 15,
+    "correct": 10,
+    "wrong": 0
+  },
+  "fresh_removed": {
+    "n": 15,
+    "correct": 0,
+    "wrong": 1
+  },
+  "sensitivity_present": {
+    "n": 15,
+    "correct": 10,
+    "wrong": 0
+  },
+  "sensitivity_removed": {
+    "n": 15,
+    "correct": 0,
+    "wrong": 3
+  },
+  "family_family_removed": {
+    "n": 15,
+    "correct": 0,
+    "wrong": 0
+  },
+  "reordered": {
+    "n": 16,
+    "orders": 16,
+    "within": 96
+  },
+  "archive_real": {
+    "n": 15,
+    "rank1": 15
+  }
+}

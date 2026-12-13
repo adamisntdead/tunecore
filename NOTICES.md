@@ -1,0 +1,8 @@
+# Provenance and distribution
+
+This is an internal research and engineering handoff. No public software licence for original project code or trained weights has been selected. The project owner should choose one before external distribution and confirm rights in training inputs and catalogue-derived assets.
+
+* abcjs basic 6.7.3 by Paul Rosen, Gregory Dyke and contributors is included with its MIT notice in src/tradcore/_dsp/ABCJS-LICENSE and the accompanying licence file. See https://abcjs.net/.
+* The reference JSON comes from FolkFriend by Thomas Wyllie, https://github.com/TomWyllie/folkfriend, using The Session contributors' data, https://github.com/adactio/TheSession-data. The full database, third-party executable and service code are excluded. The optional downloader checks the historical snapshot digest before saving. Historical setting links and derived database tables carry the prior ODbL 1.0 notice, https://opendatacommons.org/licenses/odbl/1-0/. The upstream contents terms are separate and include restrictions on LLM use. Review the applicable version at https://github.com/adactio/TheSession-data/blob/main/LICENSE.md before redistribution or any additional use. The SDK's inference path uses signal processing, feed-forward classifiers and alignment.
+* External annotations and audio are obtained separately. See https://github.com/pierrebeauguitte/tuneset and the paper bibliography. No personal recordings, commercial recordings, competitor binaries or audio-bearing pages are included. Historical tables still contain catalogue titles and derived scores. Original examples are synthesized by examples/fixture.py.
+* FFmpeg, Node, Python, NumPy and SciPy are external dependencies. Distribution and embedding choices remain with the host project.
