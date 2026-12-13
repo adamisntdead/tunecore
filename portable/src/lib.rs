@@ -5,6 +5,7 @@ mod domain;
 mod filter;
 pub mod melody;
 mod music;
+mod practice;
 mod resample;
 pub mod search;
 mod session;
@@ -122,6 +123,18 @@ impl Engine {
             "cancel" => {
                 self.session = None;
                 json!({})
+            }
+            "review" => practice::review(req)?,
+            "takes" => practice::takes(req)?,
+            "stretch" => {
+                if data.len() > 1440000 {
+                    return Err("excerpt");
+                }
+                let speed = req["speed"].as_f64().ok_or("speed")?;
+                let samples = practice::stretch(&floats(data)?, speed)?;
+                return Ok(Response::Bytes(
+                    samples.into_iter().flat_map(f32::to_le_bytes).collect(),
+                ));
             }
             "archive" => music::search(req)?,
             "library" => domain::library(req)?,

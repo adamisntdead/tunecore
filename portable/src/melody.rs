@@ -277,7 +277,9 @@ impl Track {
         let r = runs(&self.pitch);
         let mut clock = vec![];
         for t in (0..self.pitch.len()).step_by(200) {
-            let mut lengths: Vec<_> = r
+            let lo = r.partition_point(|x| x.0 < t.saturating_sub(550));
+            let hi = r.partition_point(|x| x.0 < t + 550);
+            let mut lengths: Vec<_> = r[lo..hi]
                 .iter()
                 .filter(|(a, b, m)| a.abs_diff(t) < 550 && *m > 0 && (17..65).contains(&(b - a)))
                 .map(|(a, b, _)| (b - a) as f32)

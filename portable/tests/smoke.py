@@ -25,3 +25,28 @@ with Engine() as e:
     q=e.analyze(read(p/'phrase.wav')[1].tobytes())
     assert e.call('archive',events=q['events'],records=[dict(id='set',events=data['events'])])[0]['shift']==2
     print(len(data['events']),[(g['tid'],g['decision']) for g in data['groups']])
+    bars=e.call('takes',group=data['groups'][0],part='A',bar=3)
+    assert len(bars)==2 and all(len(t['observed'])==6 and t['end']>t['start'] for t in bars)
+    (p/'analysis.json').write_text(json.dumps(data,indent=2))
+    single=e.analyze(x[:120000].tobytes())
+    assert single['windows'][0]['picks'][0]['tid']=='2'
+    assert single['groups']==[] and single['timeline'][0]['state']=='unassigned'
+    # Catalogues must fail atomically. Keep previously valid data in use.
+    original=(p/'index.tcd').read_bytes()
+    for op,bad in [('load',original[:-1]),('scores',original)]:
+        try:
+            e.call(op,bad)
+            raise AssertionError('corrupt catalogue')
+        except ValueError:
+            pass
+    assert e.call('find',q='2')
+    assert e.call('query',bytes(480000))['status']=='unknown'
+    from scipy.signal import resample_poly
+    converted=resample_poly(x[:120000],147,40).astype('<f4')
+    e.call('start',rate=44100)
+    for i in range(0,len(converted),1027):
+        e.call('push',converted[i:i+1027].tobytes())
+    high=e.call('finish')
+    assert high['samples']==120000 and high['windows'][0]['picks'][0]['tid']=='2'
+    e.call('unload')
+    assert e.analyze(x[:120000].tobytes())['events']==single['events']

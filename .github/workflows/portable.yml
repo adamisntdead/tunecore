@@ -25,6 +25,9 @@ jobs:
           python -m tests.smoke "$RUNNER_TEMP/fixture"
           cargo build --locked --release --lib --target wasm32-unknown-unknown
           node tests/wasm.mjs "$RUNNER_TEMP/fixture"
+          python -m pip install playwright
+          python -m playwright install chromium --only-shell
+          python tests/browser.py "$RUNNER_TEMP/fixture"
           mkdir target/web
           cp bindings/web/*.mjs target/wasm32-unknown-unknown/release/tunecore.wasm target/web/
       - uses: actions/upload-artifact@v4

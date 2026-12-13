@@ -167,6 +167,28 @@ pub fn runs(db: &Db, rows: &[Vec<Hit>], p: &[u8]) -> Vec<Value> {
             ids[i] = ids[i - 1]
         }
     }
+    // Two weak, different guesses surrounded by repeated evidence for
+    // the same tune often occur at a difficult passage. Preserve raw picks.
+    let weak = |i: usize| match &rows[i][..] {
+        [first, second, ..] => first.score - second.score < 0.12,
+        _ => false,
+    };
+    for i in 2..ids.len().saturating_sub(3) {
+        let id = ids[i - 1];
+        if id.is_some()
+            && ids[i - 2] == id
+            && ids[i + 2] == id
+            && ids[i + 3] == id
+            && ids[i] != ids[i + 1]
+            && ids[i] != id
+            && ids[i + 1] != id
+            && weak(i)
+            && weak(i + 1)
+        {
+            ids[i] = id;
+            ids[i + 1] = id;
+        }
+    }
     let mut groups = vec![];
     let mut a = 0;
     while a < ids.len() {
@@ -182,6 +204,11 @@ pub fn runs(db: &Db, rows: &[Vec<Hit>], p: &[u8]) -> Vec<Value> {
                     *votes.entry((h.id, h.shift)).or_insert(0usize) += 1;
                     gaps.push(row.get(1).map(|r| h.score - r.score).unwrap_or(0.));
                 }
+            }
+            // Never promote isolated windows into set entries.
+            if gaps.len() < 2 {
+                a = b;
+                continue;
             }
             if let Some((&(idx, shift), _)) = votes.iter().max_by_key(|(_, n)| **n) {
                 let s = &db.settings[idx];
