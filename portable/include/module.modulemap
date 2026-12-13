@@ -1,0 +1,4 @@
+module CTuneCore {
+  header "tunecore.h"
+  export *
+}

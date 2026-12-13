@@ -13,3 +13,8 @@ build/
 *.mp3
 index.json
 demo/
+
+/portable/target/
+*.tcs
+*.tcd
+*.raw

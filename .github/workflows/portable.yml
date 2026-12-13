@@ -1,0 +1,70 @@
+name: portable
+on: [push, pull_request]
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: portable
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          rustup target add wasm32-unknown-unknown
+          python -m pip install numpy scipy
+          cargo fmt --check
+          cargo test --locked
+          cargo build --locked --release --lib
+          python -m tests.smoke "$RUNNER_TEMP/fixture"
+          cargo build --locked --release --lib --target wasm32-unknown-unknown
+          node tests/wasm.mjs "$RUNNER_TEMP/fixture"
+          mkdir target/web
+          cp bindings/web/*.mjs target/wasm32-unknown-unknown/release/tunecore.wasm target/web/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: portable/target/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-exercises
+          path: ${{ runner.temp }}/fixture
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cargo rustc --release --locked --lib --crate-type staticlib
+          cc -fPIC -shared -Iinclude -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" bindings/android/bridge.c target/release/libtunecore.a -ldl -lpthread -lm -o target/libtunecore_jni.so
+          javac -d target bindings/android/TuneCore.java tests/Smoke.java
+          java -Djava.library.path=target -cp target Smoke
+          bash bindings/android/build.sh
+          cp bindings/android/TuneCore.java target/android/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: |
+            portable/target/android/jniLibs
+            portable/target/android/TuneCore.java
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cargo rustc --release --locked --lib --crate-type staticlib
+          swiftc -Iinclude bindings/ios/TuneCore.swift tests/main.swift target/release/libtunecore.a -o target/swift-test
+          target/swift-test
+          bash bindings/ios/build.sh
+          cp bindings/ios/TuneCore.swift target/apple/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: |
+            portable/target/apple/CTuneCore.xcframework
+            portable/target/apple/TuneCore.swift
