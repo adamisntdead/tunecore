@@ -3,6 +3,8 @@
 set -euo pipefail
 test "${GITHUB_ACTIONS:-}" = true
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 image='system-images;android-34;default;x86_64'
 sdkmanager --install emulator "$image" >/dev/null
 echo no | avdmanager create avd --name tc-test --package "$image"
