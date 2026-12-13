@@ -1,4 +1,10 @@
-# TuneCore · offline app backend
+# TuneCore · Irish tune finder
+
+[Open TuneCore](https://adamisntdead.github.io/tunecore/) · [Browser source](web/) · [Build and test the site](docs/web.md)
+
+Try a synthesised sample immediately. To recognise your own music, open Listen and install the optional catalogue once. You can also transcribe without it. Recordings, analysis and saved sessions stay in this browser.
+
+## Offline engine
 
 **Start here for iOS, Android and web.** The [product brief and acceptance tests](docs/product.md), [platform setup](portable/README.md), [API guide](portable/protocol.md), [validation results and open risks](portable/validation.md) and [implementation plan](docs/implementation-plan.md) cover the portable Rust engine. Get matching SDKs and generated test data from [portable builds](https://github.com/adamisntdead/tunecore/actions/workflows/portable.yml?query=branch%3Adelivery).
 

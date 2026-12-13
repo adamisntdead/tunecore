@@ -32,8 +32,15 @@ jobs:
           python -m pip install playwright
           python -m playwright install chromium --only-shell
           python tests/browser.py "$RUNNER_TEMP/fixture"
+          bash tools/stage_web.sh target/wasm32-unknown-unknown/release/tunecore.wasm
+          python tests/site.py
           mkdir target/web
           cp bindings/web/*.mjs target/wasm32-unknown-unknown/release/tunecore.wasm target/web/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-app
+          path: portable/target/pages/
+          include-hidden-files: true
       - uses: actions/upload-artifact@v4
         with:
           name: web

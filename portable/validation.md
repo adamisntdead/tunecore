@@ -1,8 +1,31 @@
 # Portable validation and release decision
 
-**Ready for integration. Public release remains gated.** The Rust library, Swift wrapper, Android JNI library and web worker are buildable. The implementation was exercised on build hosts. No physical iPhone or Android handset was available. Accuracy measurements are development regressions. Independent blind testing against Tunepal or FolkFriend has not happened.
+**Browser preview available. Production readiness remains unverified.** The Rust library, Swift wrapper, Android JNI library and web worker are buildable. The implementation was exercised on build hosts. No physical iPhone or Android handset was available. Accuracy measurements are development regressions. Independent blind testing against Tunepal or FolkFriend has not happened.
 
-## What was measured
+## 0.9.1 development checks
+
+The [preview](../docs/web.md) uses the 0.9.1 engine. API v1 is unchanged. The SDK now has Swift simulator and Android emulator exercises that run generated audio through the platform bindings. The accelerated one-hour lifecycle test processes 43,200,000 samples and 719 overlapping windows, with ten seconds of generated music every ten minutes and silence elsewhere. This checks accounting and state transitions. It does not measure continuous music, capture reliability or battery life.
+
+| Development comparison | 0.9.0 | 0.9.1 |
+|---|---:|---:|
+| Wrong supported results after excluding the 15 target IDs, 15 excerpts | 1 | 0 |
+| Synthetic triplets detected within 65 ms, 80 examples | 51 of 55 calls | 58 of 63 calls |
+| Median absolute pulse error, 5 ms frames | 0.925 | 0.495 |
+| Median SI-SDR change, automatic foreground, 15 constructed mixtures | −2.383 dB | −1.403 dB |
+| Median SI-SDR change, separate guide clip | −0.385 dB | +0.308 dB |
+
+With targets present, nine excerpts were supported and six needed review. These decisions use the optional template pack. The web preview uses retrieval and explicit review only. The comparison used known development material. The separation experiment adds two equal-level recordings together and uses an earlier passage of the desired recording as a guide. Automatic focus still degraded the median signal. Always retain the original. Synthetic ornament results cannot establish technique on a real fiddle.
+
+Run from portable with a release library and the authorised local inputs described below. The DSP trial uses seeds 78000–78079. The paired comparison tools accept separately built libraries.
+
+~~~sh
+python -m tools.eval_dsp --first 78000 --count 80
+python -m tools.eval_anchor AUDIO_DIR
+python -m tools.eval_missing index.json AUDIO_DIR
+python -m tools.compare OLD_LIB NEW_LIB target/library.tcd AUDIO_DIR
+~~~
+
+## Earlier 0.9.0 baseline
 
 | Test | Result | Interpretation |
 |---|---|---|

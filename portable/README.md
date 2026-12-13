@@ -1,4 +1,4 @@
-# TuneCore 0.9 · app integration kit
+# TuneCore 0.9.1 · app integration kit
 
 Start with the [product specification](../docs/product.md), [wire contract](protocol.md) and [validation report](validation.md). This is an offline Rust library with a small C interface, native wrappers and a module worker for the web. It has no network calls or server credentials. The Python research SDK is a separate implementation.
 
