@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f2"><meta name="description" content="Identify Irish traditional tunes, save sessions and practise by ear. TuneCore processes recordings on your device.">
+<title>TuneCore · Irish tune finder</title><link rel="icon" href="./mark.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="#listen"><img src="./mark.svg" alt="" width="39" height="39">TuneCore</a>
+<nav aria-label="Main"></nav>
+<button id="prefs" class="icon" aria-label="Settings" title="Settings"></button></div></header>
+<main id="main" class="wrap"></main>
+<input type="file" id="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aac,.webm" hidden>
+<dialog id="dialog"></dialog><div class="notice" role="status" hidden></div>
+<noscript>TuneCore requires JavaScript and WebAssembly for on-device analysis.</noscript>
+</body></html>
