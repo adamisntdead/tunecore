@@ -44,8 +44,13 @@ impl Rate {
             bank,
         })
     }
+    // Check before changing filter state, including samples held for lookahead.
+    pub fn can_append(&self, n: usize) -> bool {
+        self.base + self.buffer.len() + n <= self.hz * 21600
+    }
     pub fn convert(&mut self, x: &[f32], last: bool) -> Vec<f32> {
         if self.hz == 12000 {
+            self.base += x.len();
             return x.to_vec();
         }
         self.buffer.extend_from_slice(x);

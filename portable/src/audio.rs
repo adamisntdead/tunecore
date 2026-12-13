@@ -6,6 +6,7 @@ pub struct Spectrum {
     pub im: Vec<f32>,
     tw: Vec<(f32, f32)>,
     window: Vec<f32>,
+    swaps: Vec<(usize, usize)>,
 }
 pub fn hann(n: usize) -> Vec<f32> {
     (0..n)
@@ -21,16 +22,19 @@ impl Spectrum {
                 .map(|i| (-TAU * i as f32 / n as f32).sin_cos())
                 .collect(),
             window: hann(w),
+            swaps: (0..n)
+                .filter_map(|i| {
+                    let j = i.reverse_bits() >> (usize::BITS - n.trailing_zeros());
+                    (i < j).then_some((i, j))
+                })
+                .collect(),
         }
     }
     pub fn fft(&mut self, inv: bool) {
         let n = self.re.len();
-        for i in 0..n {
-            let j = i.reverse_bits() >> (usize::BITS - n.trailing_zeros());
-            if i < j {
-                self.re.swap(i, j);
-                self.im.swap(i, j);
-            }
+        for &(i, j) in &self.swaps {
+            self.re.swap(i, j);
+            self.im.swap(i, j);
         }
         let mut h = 1;
         while h < n {
@@ -119,7 +123,7 @@ pub fn offset(x: &[f32], n: usize, w: usize, hop: usize, refine: bool) -> f32 {
 }
 pub type Row = [f32; 12];
 pub fn sense(x: &[f32]) -> (Vec<Row>, Vec<f32>, f32) {
-    let tune = offset(x, 4096, 960, 120, false);
+    let tune = offset(x, 4096, 960, 480, false);
     let mut f = Spectrum::new(4096, 960);
     let mut c = Vec::new();
     let mut flux = Vec::new();

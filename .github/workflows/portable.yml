@@ -23,6 +23,7 @@ jobs:
           cargo test --locked
           cargo build --locked --release --lib
           python -m tests.smoke "$RUNNER_TEMP/fixture"
+          python -m tools.soak 3600 "$RUNNER_TEMP/fixture"
           python -m tests.contracts "$RUNNER_TEMP/fixture/analysis.json"
           python -m tools.eval_shifts "$RUNNER_TEMP/fixture/index.tcd" > "$RUNNER_TEMP/shifts.csv"
           diff -u tests/results/shifts.csv "$RUNNER_TEMP/shifts.csv"
@@ -45,11 +46,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bash tests/fixture.sh
       - run: |
           cargo rustc --release --locked --lib --crate-type staticlib
           cc -fPIC -shared -Iinclude -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" bindings/android/bridge.c target/release/libtunecore.a -ldl -lpthread -lm -o target/libtunecore_jni.so
           javac -d target bindings/android/TuneCore.java tests/Smoke.java
-          java -Djava.library.path=target -cp target Smoke
+          java -Djava.library.path=target -cp target Smoke target/fixture
           bash bindings/android/build.sh
           cp bindings/android/TuneCore.java target/android/
       - uses: actions/upload-artifact@v4
@@ -58,14 +63,20 @@ jobs:
           path: |
             portable/target/android/jniLibs
             portable/target/android/TuneCore.java
+      - run: bash tests/boot-android.sh
+        timeout-minutes: 10
   ios:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bash tests/fixture.sh
       - run: |
           cargo rustc --release --locked --lib --crate-type staticlib
           swiftc -Iinclude bindings/ios/TuneCore.swift tests/main.swift target/release/libtunecore.a -o target/swift-test
-          target/swift-test
+          target/swift-test target/fixture
           bash bindings/ios/build.sh
           cp bindings/ios/TuneCore.swift target/apple/
       - uses: actions/upload-artifact@v4
@@ -74,3 +85,5 @@ jobs:
           path: |
             portable/target/apple/CTuneCore.xcframework
             portable/target/apple/TuneCore.swift
+      - run: bash tests/simulator.sh
+        timeout-minutes: 8

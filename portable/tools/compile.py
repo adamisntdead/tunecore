@@ -46,6 +46,16 @@ if __name__=='__main__':
     a=argparse.ArgumentParser()
     a.add_argument('input',type=Path);a.add_argument('output',type=Path)
     a.add_argument('--scores',type=Path);a.add_argument('--models',action='store_true')
+    a.add_argument('--manifest',type=Path)
     x=a.parse_args()
     if x.models:models()
     build(x.input,x.output,x.scores)
+    if x.manifest:
+        def entry(path):
+            return dict(name=path.name,bytes=path.stat().st_size,
+                        pack_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        manifest=dict(format=1,source_sha256=hashlib.sha256(x.input.read_bytes()).hexdigest(),
+                      load=entry(x.output))
+        if x.scores:
+            manifest["scores"]=entry(x.scores)
+        x.manifest.write_text(json.dumps(manifest,indent=2)+"\n")

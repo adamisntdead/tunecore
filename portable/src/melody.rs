@@ -22,18 +22,99 @@ fn runs(p: &[u8]) -> Vec<Event> {
     }
     r
 }
-fn median(v: &mut [f32]) -> f32 {
-    if v.is_empty() {
-        return 0.;
+// Estimate local quavers on half-frame grid from reattacks, pitch changes
+// and run durations. A capped transition penalty allows tempo jumps.
+fn clock(r: &[Event], att: &[f32]) -> Vec<f32> {
+    if r.len() < 3 {
+        return vec![32.; att.len().div_ceil(200)];
     }
-    v.sort_by(f32::total_cmp);
-    v[v.len() / 2]
+    const N: usize = 94;
+    let q: [f32; N] = std::array::from_fn(|i| 18. + i as f32 * 0.5);
+    let fees: Vec<[f32; N]> = q
+        .iter()
+        .map(|d| q.map(|x| (19. * (x / d).ln().powi(2)).min(1.05)))
+        .collect();
+    let mut prev = [0f32; N];
+    let mut path = vec![];
+    let mut f = Spectrum::new(4096, 2);
+    let mut odf: Vec<f32> = att.iter().map(|a| 0.105 * a.min(4.)).collect();
+    for &(a, _, _) in r.iter().skip(1) {
+        for j in a.saturating_sub(5)..(a + 6).min(att.len()) {
+            odf[j] += 0.307 * (-0.5 * (a.abs_diff(j) as f32 / 1.3).powi(2)).exp()
+        }
+    }
+    for t in (0..att.len()).step_by(200) {
+        let lo = r.partition_point(|x| x.0 < t.saturating_sub(570));
+        let hi = r.partition_point(|x| x.0 < t + 570);
+        let durations: Vec<_> = r[lo..hi]
+            .iter()
+            .filter(|(a, b, m)| *m > 0 && b - a > 9)
+            .map(|(a, b, _)| (b - a) as f32)
+            .collect();
+        let a = t.saturating_sub(650);
+        let b = (t + 650).min(att.len());
+        let mean = odf[a..b].iter().sum::<f32>() / (b - a) as f32;
+        f.re.fill(0.);
+        f.im.fill(0.);
+        for i in a..b {
+            f.re[i - a] = (odf[i] - mean) * (-0.5 * (i.abs_diff(t) as f32 / 300.).powi(2)).exp()
+        }
+        f.fft(false);
+        let spectral = |bin: f32| {
+            let j = bin as usize;
+            f.mag(j) * (1. - bin.fract()) + f.mag(j + 1) * bin.fract()
+        };
+        let power = q
+            .map(|d| spectral(4096. / d) + 0.26 * spectral(8192. / d) + 0.18 * spectral(2048. / d));
+        let scale = power.iter().copied().fold(0., f32::max) + 1e-6;
+        let mut back = [0u8; N];
+        let mut next = [0.; N];
+        for (i, &d) in q.iter().enumerate() {
+            let mut best = f32::NEG_INFINITY;
+            for (j, &last) in prev.iter().enumerate() {
+                let score = last - fees[i][j];
+                if score > best {
+                    best = score;
+                    back[i] = j as u8
+                }
+            }
+            let support = durations
+                .iter()
+                .map(|len| {
+                    let v = len / d;
+                    (-0.5 * ((v - 1.) / 0.21).powi(2)).exp()
+                        + 0.3 * (-0.5 * ((v - 2.) / 0.26).powi(2)).exp()
+                })
+                .sum::<f32>()
+                / durations.len().max(1) as f32;
+            next[i] =
+                best + 0.59 * power[i] / scale + 1.08 * support - 0.01 * (d / 32.).ln().powi(2);
+        }
+        let max = next.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+        prev = next.map(|v| v - max);
+        path.push(back)
+    }
+    let mut j = prev.iter().position(|v| *v == 0.).unwrap_or(28);
+    let mut out = vec![0.; path.len()];
+    for i in (0..path.len()).rev() {
+        out[i] = q[j];
+        j = path[i][j] as usize
+    }
+    out
 }
 fn reflect(i: isize, n: usize) -> usize {
     let k = i.rem_euclid(n as isize * 2) as usize;
     k.min(n * 2 - 1 - k)
 }
 pub fn track(x: &[f32]) -> Track {
+    if x.iter().all(|v| *v == 0.) {
+        let n = x.len().div_ceil(60);
+        return Track {
+            pitch: vec![0; n],
+            attack: vec![0.; n],
+            tuning: 0.,
+        };
+    }
     let t = offset(x, 2048, 600, 60, true);
     let w1 = weights(include_bytes!("initial.bin"));
     let w2 = weights(include_bytes!("ear.bin"));
@@ -275,25 +356,16 @@ impl Track {
     }
     pub fn gestures(&self) -> (Vec<Value>, Vec<f32>) {
         let r = runs(&self.pitch);
-        let mut clock = vec![];
-        for t in (0..self.pitch.len()).step_by(200) {
-            let lo = r.partition_point(|x| x.0 < t.saturating_sub(550));
-            let hi = r.partition_point(|x| x.0 < t + 550);
-            let mut lengths: Vec<_> = r[lo..hi]
-                .iter()
-                .filter(|(a, b, m)| a.abs_diff(t) < 550 && *m > 0 && (17..65).contains(&(b - a)))
-                .map(|(a, b, _)| (b - a) as f32)
-                .collect();
-            let d = median(&mut lengths);
-            clock.push(if d > 0. { d } else { 32. });
-        }
+        let clock = clock(&r, &self.attack);
         let mut out = vec![];
         let mut skip = 0;
         for (i, &(a, b, m)) in r.iter().enumerate() {
             if i < skip || m == 0 {
                 continue;
             }
-            let d = clock[a / 200];
+            let d = clock[a / 200]
+                + (clock[(a / 200 + 1).min(clock.len() - 1)] - clock[a / 200]) * (a % 200) as f32
+                    / 200.;
             let len = |j: usize| (r[i + j].1 - r[i + j].0) as f32 / d;
             let grace = |j| len(j) * d >= 3. && len(j) <= 0.48 && len(j) * d <= 17.;
             let mut hit = None;
@@ -322,8 +394,8 @@ impl Track {
                         && u > 0
                         && v > 0
                         && m.abs_diff(u).max(u.abs_diff(v)) <= 5
-                        && (0..3).all(|j| (0.49..=0.856).contains(&len(j)))
-                        && (1.71..=2.24).contains(&(len(0) + len(1) + len(2)))
+                        && (0..3).all(|j| (0.45..=0.89).contains(&len(j)))
+                        && (1.64..=2.32).contains(&(len(0) + len(1) + len(2)))
                     {
                         hit = Some(("triplet", 3))
                     }

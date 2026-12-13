@@ -39,10 +39,22 @@ impl Engine {
         let db = self.db.as_ref();
         let name = req["op"].as_str().ok_or("op")?;
         let result = match name {
-            "info" => json!({"version":"0.9.0","rate":12000,"frame_ms":5,"max_seconds":21600}),
+            "info" => {
+                json!({"version":env!("CARGO_PKG_VERSION"),"rate":12000,"frame_ms":5,"max_seconds":21600})
+            }
             "load" | "scores" | "unload" => {
                 if self.session.is_some() {
                     return Err("busy");
+                }
+                if let Some(expected) = req.get("pack_sha256") {
+                    use sha2::{Digest, Sha256};
+                    let pin = expected.as_str().ok_or("checksum")?;
+                    if name == "unload"
+                        || pin.len() != 64
+                        || !format!("{:x}", Sha256::digest(data)).eq_ignore_ascii_case(pin)
+                    {
+                        return Err("checksum");
+                    }
                 }
                 if name == "unload" {
                     self.db = None
@@ -113,7 +125,11 @@ impl Engine {
                 if data.len() > *hz * 40 {
                     return Err("block");
                 }
-                s.push(db, &r.convert(&floats(data)?, false))?
+                let raw = floats(data)?;
+                if !r.can_append(raw.len()) {
+                    return Err("session_limit");
+                }
+                s.push(db, &r.convert(&raw, false))?
             }
             "finish" => {
                 let (mut s, mut rate, _) = self.session.take().ok_or("idle")?;
@@ -144,15 +160,18 @@ impl Engine {
                 )?)))
             }
             "abc" => {
-                json!({"abc":music::abc(&music::events(&req["events"])?,req["pulse"].as_u64().unwrap_or(32).try_into().map_err(|_|"pulse")?)?})
+                json!({"abc":music::abc(&music::events(&req["events"])?,match req.get("pulse"){Some(v)=>v.as_u64().ok_or("pulse")?,None=>32}.try_into().map_err(|_|"pulse")?)?})
             }
             "focus" => {
                 if data.len() > 480000 * 4 {
                     return Err("excerpt");
                 }
                 let x = floats(data)?;
-                let n = usize::try_from(req["anchor_samples"].as_u64().unwrap_or(0))
-                    .map_err(|_| "anchor")?;
+                let n = usize::try_from(match req.get("anchor_samples") {
+                    Some(v) => v.as_u64().ok_or("anchor")?,
+                    None => 0,
+                })
+                .map_err(|_| "anchor")?;
                 if n > 120000 || x.len() < 12000 + n || x.len() - n > 360000 {
                     return Err("excerpt");
                 }

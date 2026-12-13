@@ -155,6 +155,9 @@ impl Db {
             page,
         })
     }
+    pub fn frequency(&self, key: usize) -> usize {
+        self.offset[key + 1] - self.offset[key]
+    }
     pub fn hits(&self, key: usize) -> impl Iterator<Item = (usize, usize)> + '_ {
         self.post[self.offset[key]..self.offset[key + 1]]
             .iter()

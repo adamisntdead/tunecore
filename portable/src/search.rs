@@ -78,6 +78,11 @@ impl Db {
             .iter()
             .map(|v| (0..12).max_by(|&a, &b| v[a].total_cmp(&v[b])).unwrap() as u8)
             .collect();
+        // Repeat pitch classes to remove division from the inner loop.
+        let extended: Vec<[f32; 24]> = q
+            .iter()
+            .map(|r| std::array::from_fn(|i| r[i % 12]))
+            .collect();
         let mut approx = vec![
             Hit {
                 score: -1000.,
@@ -86,7 +91,18 @@ impl Db {
             scores.len()
         ];
         let mut seen = vec![];
-        for (j, w) in melody.windows(5).enumerate() {
+        // Prefer distinctive anchors. Retain the full search on small catalogues.
+        let mut anchors: Vec<_> = melody
+            .windows(5)
+            .enumerate()
+            .map(|(j, w)| (self.frequency(shape(w)), j, w))
+            .filter(|x| x.0 > 0)
+            .collect();
+        if self.settings.len() > 10000 {
+            anchors.sort_unstable_by_key(|x| (x.0, x.1));
+            anchors.truncate((anchors.len() * 2 / 3).max(10));
+        }
+        for (_, j, w) in anchors {
             for (id, pos) in self.hits(shape(w)) {
                 let s = &self.settings[id];
                 let k = (w[0] + 12 - self.notes[pos]) % 12;
@@ -96,10 +112,10 @@ impl Db {
                     continue;
                 }
                 let idx = pos + lo - j;
-                let z = q[lo..hi]
+                let z = extended[lo..hi]
                     .iter()
                     .zip(&self.notes[idx..idx + hi - lo])
-                    .map(|(r, &p)| r[((p + k) % 12) as usize])
+                    .map(|(r, &p)| r[(p + k) as usize])
                     .sum::<f32>()
                     / ((hi - lo) as f32).sqrt();
                 if z > approx[id].score {
@@ -129,6 +145,15 @@ impl Db {
             return (0., vec![]);
         }
         let (c, flux, t) = sense(x);
+        // Constant tones and unpitched inputs have no useful melody.
+        let mut histogram = [0usize; 12];
+        for row in &c {
+            let i = (0..12).max_by(|&a, &b| row[a].total_cmp(&row[b])).unwrap();
+            histogram[i] += 1;
+        }
+        if histogram.iter().filter(|&&n| n * 50 > c.len()).count() < 3 {
+            return (t * 100., vec![]);
+        }
         let mut hits = vec![];
         for step in rates(&c, &flux) {
             if hits.iter().any(|h: &Hit| h.score >= 1.12) {
@@ -170,6 +195,9 @@ impl Db {
             }
         });
         hits.truncate(3);
+        if hits.first().is_some_and(|h| h.score < 0.5) {
+            hits.clear()
+        }
         (t * 100., hits)
     }
 }

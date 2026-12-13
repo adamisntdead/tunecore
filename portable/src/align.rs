@@ -229,7 +229,10 @@ pub fn runs(db: &Db, rows: &[Vec<Hit>], p: &[u8]) -> Vec<Value> {
                     reasons.push("support")
                 }
                 gaps.sort_by(f32::total_cmp);
-                if gaps[gaps.len() / 2] < 0.12 {
+                // Do not let a single phase or a few dominant windows hide
+                // ambiguity elsewhere. Cap extreme margins before pooling.
+                let margin = gaps.iter().map(|g| g.min(0.30)).sum::<f32>() / (b - a) as f32;
+                if gaps[(gaps.len() - 1) / 2] < 0.12 || margin < 0.12 {
                     reasons.push("margin")
                 }
                 if let Some(score) = db.scores.get(idx).filter(|s| !s.parts.is_empty()) {
@@ -294,6 +297,7 @@ pub fn runs(db: &Db, rows: &[Vec<Hit>], p: &[u8]) -> Vec<Value> {
                 g["start"] = json!(start);
                 g["end"] = json!(end);
                 g["coverage"] = json!(coverage);
+                g["margin"] = json!(margin);
                 g["reasons"] = json!(reasons);
                 g["items"] = json!(items);
                 g["shift"] = json!(shift);

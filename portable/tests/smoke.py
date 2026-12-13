@@ -6,12 +6,26 @@ import numpy as np
 from scipy.io.wavfile import read
 p=Path(sys.argv[1])
 subprocess.run([sys.executable,'../examples/fixture.py',str(p)],check=True)
-subprocess.run([sys.executable,'tools/compile.py',str(p/'index.json'),str(p/'index.tcd'),'--scores',str(p/'index.tcs')],check=True)
+subprocess.run([sys.executable,'tools/compile.py',str(p/'index.json'),str(p/'index.tcd'),'--scores',str(p/'index.tcs'),'--manifest',str(p/'manifest.json')],check=True)
 x=read(p/'set.wav')[1];x.astype('<f4').tofile(p/'set.raw')
 ref=json.load(open('../examples/set.json'))
 with Engine() as e:
-    e.call('load',(p/'index.tcd').read_bytes())
-    e.call('scores',(p/'index.tcs').read_bytes())
+    manifest=json.loads((p/'manifest.json').read_text())
+    for op in ('load','scores'):
+        meta=manifest[op]
+        pack=(p/meta['name']).read_bytes()
+        assert len(pack)==meta['bytes']
+        assert e.call(op,pack,pack_sha256=meta['pack_sha256'])['sha256']==manifest['source_sha256']
+        try:
+            e.call(op,pack,pack_sha256='0'*64)
+            raise AssertionError('digest must be checked before activation')
+        except ValueError as ex:
+            assert str(ex)=='checksum'
+    assert e.call('info')['version']=='0.9.1'
+    for hz in [220,440]:
+        tone=np.sin(2*np.pi*hz*np.arange(120000)/12000).astype('<f4')
+        assert e.call('query',tone.tobytes())['status']=='unknown'
+
     data=e.analyze(x.tobytes(),4*8191)
     assert data==e.analyze(x.tobytes(),4*120000)
     assert [(g['tid'],g['shift']) for g in data['groups']]==[(g['tid'],g['shift']) for g in ref['accepted']]
