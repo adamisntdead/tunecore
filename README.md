@@ -1,8 +1,14 @@
-# TradCore 0.8.0
+# TuneCore · offline app backend
+
+**Start here for iOS, Android and web.** The [product brief and acceptance tests](docs/product.md), [platform setup](portable/README.md), [API guide](portable/protocol.md), [validation results and open risks](portable/validation.md) and [implementation plan](docs/implementation-plan.md) cover the portable Rust engine. Get matching SDKs and generated test data from [portable builds](https://github.com/adamisntdead/tunecore/actions/workflows/portable.yml?query=branch%3Adelivery).
+
+The following section documents the original research package. It remains available for batch analysis and comparisons. Its JSON schema, decision thresholds and signal processing differ from the portable implementation.
+
+## TradCore 0.8.0 research SDK
 
 A local research SDK for identifying, transcribing and comparing performances of Irish traditional music. Start with the generated set below. No account, external recordings or catalogue download is needed for that demonstration.
 
-**Handoff status** — ready for integration with a Linux batch worker. A phone client can consume the JSON today. Native mobile inference, sustained microphone capture, robust performer separation and blind validation remain engineering and research work.
+**Python SDK status** — ready for integration with a Linux batch worker. A phone client can consume the JSON today. For on-device inference use the portable SDK. Robust performer separation and blind validation remain research work.
 
 ## First run
 

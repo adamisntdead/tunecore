@@ -18,11 +18,14 @@ jobs:
           node-version: '22'
       - run: |
           rustup target add wasm32-unknown-unknown
-          python -m pip install numpy scipy
+          python -m pip install numpy scipy jsonschema
           cargo fmt --check
           cargo test --locked
           cargo build --locked --release --lib
           python -m tests.smoke "$RUNNER_TEMP/fixture"
+          python -m tests.contracts "$RUNNER_TEMP/fixture/analysis.json"
+          python -m tools.eval_shifts "$RUNNER_TEMP/fixture/index.tcd" > "$RUNNER_TEMP/shifts.csv"
+          diff -u tests/results/shifts.csv "$RUNNER_TEMP/shifts.csv"
           cargo build --locked --release --lib --target wasm32-unknown-unknown
           node tests/wasm.mjs "$RUNNER_TEMP/fixture"
           python -m pip install playwright

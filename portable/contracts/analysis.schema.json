@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TuneCore portable analysis v1",
+  "$defs": {
+    "pick": {
+      "type": "object",
+      "properties": {
+        "tid": {
+          "type": "string"
+        },
+        "sid": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "meter": {
+          "type": "string"
+        },
+        "dance": {
+          "type": "string"
+        },
+        "shift": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 6
+        },
+        "score": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "tid",
+        "sid",
+        "title",
+        "mode",
+        "meter",
+        "dance",
+        "shift",
+        "score"
+      ]
+    },
+    "window": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4320000
+        },
+        "tuning_cents": {
+          "type": "number"
+        },
+        "picks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pick"
+          },
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "start",
+        "tuning_cents",
+        "picks"
+      ]
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "part": {
+          "type": "string"
+        },
+        "quality": {
+          "type": "number"
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          }
+        },
+        "observed": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 127
+          }
+        }
+      },
+      "required": [
+        "part",
+        "quality",
+        "edges",
+        "observed"
+      ]
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "integer"
+        },
+        "pitch_class": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 11
+        },
+        "support": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4320000
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4320000
+        }
+      },
+      "required": [
+        "reference",
+        "pitch_class",
+        "support",
+        "total"
+      ]
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "tid": {
+          "type": "string"
+        },
+        "sid": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "meter": {
+          "type": "string"
+        },
+        "dance": {
+          "type": "string"
+        },
+        "shift": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 6
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4320000
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4320000
+        },
+        "decision": {
+          "enum": [
+            "supported",
+            "review"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "coverage": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        "consensus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "part": {
+                "type": "string"
+              },
+              "positions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/position"
+                }
+              }
+            },
+            "required": [
+              "part",
+              "positions"
+            ]
+          }
+        },
+        "unit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "tid",
+        "sid",
+        "title",
+        "mode",
+        "meter",
+        "dance",
+        "shift",
+        "start",
+        "end",
+        "decision",
+        "reasons",
+        "coverage",
+        "items",
+        "consensus"
+      ]
+    },
+    "span": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4320000
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4320000
+            },
+            "state": {
+              "const": "unassigned"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4320000
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4320000
+            },
+            "state": {
+              "enum": [
+                "supported",
+                "review"
+              ]
+            },
+            "group": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4320000
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "state",
+            "group"
+          ]
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "frame_ms": {
+      "const": 5
+    },
+    "samples": {
+      "type": "integer",
+      "minimum": 12000,
+      "maximum": 259200000
+    },
+    "windows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/window"
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/span"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          },
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 127
+          }
+        ],
+        "items": false,
+        "minItems": 3
+      }
+    },
+    "ornaments": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "enum": [
+              "cut",
+              "roll",
+              "treble",
+              "triplet"
+            ]
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          },
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 127
+          }
+        ],
+        "items": false,
+        "minItems": 4
+      }
+    },
+    "pulse_frames": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "phrases": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          }
+        ],
+        "items": false,
+        "minItems": 5
+      }
+    },
+    "block_tuning_cents": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  },
+  "required": [
+    "frame_ms",
+    "samples",
+    "windows",
+    "groups",
+    "timeline",
+    "events",
+    "ornaments",
+    "pulse_frames",
+    "phrases",
+    "block_tuning_cents"
+  ]
+}
