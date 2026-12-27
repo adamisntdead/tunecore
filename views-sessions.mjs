@@ -1,13 +1,13 @@
 /** Saved recordings, newest first, grouped by month. */
-import {state,ready as stored} from './store.mjs'
+import {elsewhere,state,ready as stored} from './store.mjs'
 import {$,acts,clock,esc,icon,plural,when} from './ui.mjs'
 import {unsaved} from './views-session.mjs'
 let query='',kind=''
 const kinds={identify:'Identification',transcribe:'Transcription'}
-const row=(r,loose)=>'<a class="listrow'+(loose?' loose':'')+'" href="#session/'+esc(r.id)+'"><span class="disc">'+icon(r.mode==='transcribe'?'score':r.mode==='identify'?'search':'sessions',18)+'</span><span class="grow"><b>'+esc(r.title)+'</b><small>'+esc([when(r.date),clock(r.duration),r.mode&&kinds[r.mode]].filter(Boolean).join(' · '))+'</small></span>'+icon('right')+'</a>'
+const row=(r,loose)=>'<a class="listrow'+(loose?' loose':'')+'" href="#session/'+esc(r.id)+'"><span class="disc">'+icon(r.mode==='transcribe'?'score':'search',18)+'</span><span class="grow"><b>'+esc(r.title)+'</b><small>'+esc([when(r.date),clock(r.duration),kinds[r.mode||'identify']].filter(Boolean).join(' · '))+'</small></span>'+icon('right')+'</a>'
 function list(){
  const box=$('#sessionlist');if(!box)return
- const q=query.trim().toLowerCase(),all=state.historyRows,rows=all.filter(r=>(!kind||r.mode===kind)&&(!q||(r.title+' '+(r.tunes||[]).join(' ')+' '+new Date(r.date).toLocaleDateString('en-IE',{day:'numeric',month:'long',year:'numeric',weekday:'long'})).toLowerCase().includes(q)))
+ const q=query.trim().toLowerCase(),all=state.historyRows,rows=all.filter(r=>(!kind||(r.mode||'identify')===kind)&&(!q||(r.title+' '+(r.tunes||[]).join(' ')+' '+new Date(r.date).toLocaleDateString('en-IE',{day:'numeric',month:'long',year:'numeric',weekday:'long'})).toLowerCase().includes(q)))
  const open=q||kind?[]:unsaved()
  const months=Map.groupBy?Map.groupBy(rows,r=>new Date(r.date).toLocaleDateString('en-IE',{month:'long',year:'numeric'})):rows.reduce((m,r)=>{const k=new Date(r.date).toLocaleDateString('en-IE',{month:'long',year:'numeric'});m.has(k)?m.get(k).push(r):m.set(k,[r]);return m},new Map())
  box.innerHTML=(open.length?'<section><div class="row"><h2>Not saved</h2></div><div class="card list">'+open.map(r=>row(r,true)).join('')+'</div></section>':'')+
@@ -15,6 +15,7 @@ function list(){
  all.length?'<section class="card lone"><p>No session matches that.</p></section>':open.length?'':'<section class="card lone"><h2>No saved sessions</h2><p>Record or upload something, then save it to find it here.</p><a class="btn" href="#listen">'+icon('mic')+'Go to Listen</a></section>')
 }
 acts.kind=k=>{kind=k||'';document.querySelectorAll('[data-act^="kind:"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.act==='kind:'+kind));list()}
+elsewhere.addEventListener('change',list)
 export async function sessions(main,arg,here){
  await stored;if(!here())return
  const some=state.historyRows.length>0

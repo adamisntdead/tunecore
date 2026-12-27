@@ -1,6 +1,8 @@
 /** Turns window picks into ranked tunes and sections. Pure, no DOM, no engine. */
 const floor=.72,gap=.12,frame=1000
-/* Logistic fit and cuts from portable/tools/calibrate.mjs on 390 generated clips, checked on 820.
+/* Logistic fit and cuts from portable/tools/calibrate.mjs on 385 generated clips and checked on 385
+   others, split by tune, plus 50 made-up sets. They came from an earlier build of the engine; a refit on the current one
+   gives nearly the same words, so they stand.
    No real recording was used. Slopes are shrunk by a fifth to stay on the cautious side, and the result is a ranking
    aid with a word attached, so never show it as a percentage. Results: portable/tests/results/evidence.txt */
 export const model={bias:-8.37,w:[3.96,2.13,8.66,1.37,.79,.49,-1.04]}

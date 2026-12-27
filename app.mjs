@@ -15,7 +15,8 @@ $('#prefs').dataset.act='prefs'
 dress()
 let turn=0,leave,step=0,first=true
 const places=new Map()
-const parse=()=>{const [,k,v]=/^#(\w+)(?:\/(.+))?$/.exec(location.hash)||[];return k==='learn'?['tunes']:routes[k]?[k,v&&decodeURIComponent(v)]:['listen']}
+const plain=v=>{try{return decodeURIComponent(v)}catch{return ''}}
+const parse=()=>{const [,k,v]=/^#(\w+)(?:\/(.+))?$/.exec(location.hash)||[];return k==='learn'?['tunes']:routes[k]?[k,v&&plain(v)]:['listen']}
 async function render(){
  const mine=++turn,here=()=>mine===turn,[k,v]=parse()
  // History entries are numbered, so an entry that already has a number is being returned to.

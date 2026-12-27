@@ -18,7 +18,7 @@ document.addEventListener('change',async e=>{
  const id=e.target.dataset?.status;if(!id)return
  const value=e.target.value,t=seen.get(id)
  try{
-  await update([value?{type:'status',id,status:value}:{type:'forget',id}],state.historyRows,[],{...state.known,[id]:t?.title?{title:tuneName(t.title),tid:id,mode:t.mode,dance:t.dance,meter:t.meter}:state.known[id]})
+  await update([value?{type:'status',id,status:value}:{type:'forget',id}],t?.title?{names:{[id]:{title:tuneName(t.title),tid:id,mode:t.mode,dance:t.dance,meter:t.meter}}}:{})
   document.querySelectorAll('[data-status="'+CSS.escape(id)+'"]').forEach(el=>{el.value=value;el.classList.toggle('set',!!value);el.options[0].textContent=value?'Remove from repertoire':add('short' in el.dataset)})
   notice(value?states[value]+': '+(state.known[id]?.title||'tune'):'Removed from repertoire');changes.dispatchEvent(new Event('change'))
  }catch(err){console.error(err);e.target.value=state.lib?.repertoire?.[id]||'';notice('Could not save that on this device.')}

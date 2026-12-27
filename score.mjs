@@ -33,6 +33,7 @@ export const keyText=k=>k.none?'none':letters[k.root]+k.acc+k.mode[0]
 /** As the engine and the catalogue write it, such as Edorian. */
 export const keyWord=k=>k.none?'none':letters[k.root]+k.acc+k.mode[1]
 const pretty=t=>t.replace('#','♯').replace(/^([A-G])b/,'$1♭')
+const brief=k=>k.none?'No key':pretty(letters[k.root]+k.acc)+' '+k.mode[1].slice(0,3)
 export const keyName=k=>k.none?'No key':pretty(letters[k.root]+k.acc)+' '+k.mode[1]
 const tonics=['C','C#','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B']
 /** The key `semis` away, in its simplest spelling. */
@@ -85,6 +86,8 @@ export function length(text){const m=/^(\d*)(\/*)(\d*)/.exec(text||'');return [+
 const gcd=(a,b)=>b?gcd(b,a%b):a
 const lengthText=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return (n===1?'':n)+(d===1?'':d===2?'/':'/'+d)}
 export function header(abc,name){return tokens(abc).find(t=>t.k==='f'&&t.head&&t.name===name)}
+/** The title as people read it. In ABC a percent sign needs a backslash. */
+const titled=abc=>(header(abc,'T')?.text||'').replace(/\\%/g,'%').trim()
 const metreOf=abc=>{const m=header(abc,'M')?.text.trim();return m==='C'?'4/4':m==='C|'?'2/2':m||'4/4'}
 function unitOf(abc){
  const m=header(abc,'L')?.text.match(/(\d+)\s*\/\s*(\d+)/)
@@ -563,7 +566,7 @@ const patch=(abc,edits)=>{let out='',from=0;for(const [at,del,ins] of edits){out
 export function createViewer(el,{abc='',transpose=0,title}={}){
  const base=abc.replace(/\r\n?/g,'\n'),box=document.createElement('section')
  let text=transpose?patch(base,rekey(base,{semis:transpose})):base,bpm=pace(base),dead=false,from=null,held=0
- const name=title||header(base,'T')?.text.trim()||''
+ const name=title||titled(base)
  box.className='score sc-view'
  box.innerHTML='<div class="sc-bar"><button type="button" class="sc-b sc-go" data-do="play"></button>'+tempo(base,bpm)+'</div><div class="sc-pages" role="img" aria-label="Sheet music'+(name?' for '+esc(name):'')+'"></div>'
  el.append(box)
@@ -596,17 +599,33 @@ export function createViewer(el,{abc='',transpose=0,title}={}){
  }
 }
 /** The MIDI number a written token sounds, from its key and any accidental earlier in the bar. */
-function sound(abc,t){
+function sound(abc,t){for(const [x,v] of pitches(abc))if(x.s===t.s)return v}
+/** Every sounding token with its pitch, or the top pitch of a chord. */
+function* pitches(abc){
  let k=key('C'),heard=new Map()
  const read=x=>{let m,top;pitchAt.lastIndex=0;while((m=pitchAt.exec(x.pitch.replace(/![^!]*!/g,'')))){
   const pos=posOf(m[2],m[3]);if(m[1])heard.set(pos,alters[m[1]])
   const v=60+12*Math.floor(pos/7)+natural[mod(pos,7)]+(heard.get(pos)??k.sig[mod(pos,7)]);top=Math.max(top??0,v)}return top}
  for(const x of tokens(abc)){
-  if(x.s===t.s&&sounding(x))return read(x)
+  if(sounding(x))yield [x,x.k==='r'?0:read(x)]
   if((x.k==='f'||x.k==='i')&&x.name==='K'){k=key(x.text);heard=new Map()}
   else if(x.k==='b')heard=new Map()
   else if(x.k==='n'||x.k==='c'||x.k==='g')read(x)
  }
+}
+/** The notes as they are written now: [first frame, last frame, pitch, length], tied notes as one. Frames are null for a note that was never played. */
+export function sounded(abc,rows){
+ const at=rows.filter(r=>r[1]>r[0]).sort((a,b)=>a[0]-b[0]),out=[]
+ let tied=false
+ for(const [t,midi] of pitches(abc)){
+  // The row of a roll starts at its ~ sign.
+  const near=at[first(at,r=>r[0]>t.s)-1],r=near?.[1]>t.s?near:null,[n,d]=length(t.len),last=out.at(-1)
+  if(t.k==='r'){tied=false;continue}
+  if(tied&&last?.[2]===midi){last[1]=r?.[3]??last[1];last[3]+=n/d}
+  else out.push([r?.[2]??null,r?.[3]??null,midi,n/d])
+  tied=abc[t.e]==='-'
+ }
+ return out
 }
 
 /* Export */
@@ -619,7 +638,7 @@ async function engraved(A,abc,width,each,more){
 }
 const caption=abc=>[keyName(key(header(abc,'K')?.text)),metreOf(abc)].join(' · ')
 async function picture(abc){
- const A=await engraver(),w=760,name=header(abc,'T')?.text.trim()||'',out=[]
+ const A=await engraver(),w=760,name=titled(abc),out=[]
  let y=name?84:16
  await engraved(A,abc,w-40,s=>{const h=Math.ceil(+s.getAttribute('height')||s.getBoundingClientRect().height);s.setAttribute('x',20);s.setAttribute('y',y);s.removeAttribute('style');out.push(new XMLSerializer().serializeToString(s));y+=h})
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+(y+16)+'" viewBox="0 0 '+w+' '+(y+16)+'" color="#111"><rect width="100%" height="100%" fill="#fff"/>'+
@@ -655,17 +674,17 @@ const canLight=()=>!!(globalThis.CSS?.highlights&&globalThis.Highlight)
 const names=['sc-field','sc-barline','sc-sel','sc-now','sc-err']
 
 /** The notation editor. The ABC text is the document; the staves follow it. `notes` ties the text to the recording. */
-export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,onrenotate}={}){
+export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,onrenotate,made,guesses}={}){
  const box=document.createElement('section')
- let text,rows,sel=null,anchor=null,past,step=0,base,bpm,dead=false,panel='',typedAt=0,wrote,moved,held=0,snip=null,order,A=null,note=''
- function open(abc,notes){
+ let text,rows,sel=null,anchor=null,past,step=0,origin,bpm,dead=false,panel='',typedAt=0,wrote,moved,held=0,snip=null,order,A=null,note=''
+ function open(abc,notes,made){
   text=abc.replace(/\r(?!\n)/g,'\n');rows=packNotes(notes)
   const cr=[...text.matchAll(/\r/g)].map(m=>[m.index,1,''])
   if(cr.length)({text,rows}=splice(text,rows,cr))
   if(title&&!header(text,'T'))({text,rows}=splice(text,rows,setField(text,'T',plain(title))))
-  sel=anchor=null;order=null;past=[{text,rows,sel}];step=0;base=text;bpm=played()||pace(text)
+  sel=anchor=null;order=null;origin=made?{...made,rows:packNotes(made.notes)}:{abc:text,rows};past=[{text,rows,sel,origin}];step=0;bpm=played()||pace(text)
  }
- const plain=t=>t.replace(/[\r\n%]+/g,' ')
+ const plain=t=>t.replace(/[\r\n]+/g,' ').replace(/%/g,'\\%')
  /** The speed of the recording, so that notation and recording start out alike. */
  function played(){
   if(header(text,'Q')||rows.length<W*12)return 0
@@ -675,7 +694,7 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
   for(let i=8;i<at.length;i+=4)if(at[i][1]>at[i-8][1])out.push((at[i][0]-at[i-8][0])/(at[i][1]-at[i-8][1])*200*60)
   const v=out.sort((a,b)=>a-b)[out.length>>1];return v?Math.min(300,Math.max(30,Math.round(v/beat(metreOf(text))))):0
  }
- open(abc,notes)
+ open(abc,notes,made)
  box.className='score sc-editor'
  box.innerHTML='<div class="sc-bar"><div class="sc-group sc-transport"><button type="button" class="sc-b sc-go" data-do="play"></button>'+(audio?'<button type="button" class="sc-b sc-go" data-do="record"></button>':'')+tempo(text,bpm)+'</div>'+
  '<div class="sc-group sc-tools">'+tool('undo','Undo',glyph('undo'),'sc-i')+tool('redo','Redo',glyph('redo'),'sc-i')+
@@ -687,7 +706,7 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
  tool('prev','Previous note',glyph('prev'),'sc-i')+tool('up','Up a step',glyph('up'),'sc-i')+tool('flat','Flat','♭','sc-i sc-acc')+tool('natural','Natural','♮','sc-i sc-acc')+tool('sharp','Sharp','♯','sc-i sc-acc')+tool('insert','Add a note after this',glyph('add'),'sc-i')+
  tool('next','Next note',glyph('next'),'sc-i')+tool('down','Down a step',glyph('lower'),'sc-i')+tool('shorter','Shorter','<span>½</span>','sc-i')+tool('longer','Longer','<span>×2</span>','sc-i')+tool('rest','Rest','<span>Rest</span>','sc-i')+tool('delete','Delete',glyph('bin'),'sc-i')+
  '</div></div></div>'+
- '<div class="sc-source"><div class="sc-code"><pre aria-hidden="true"></pre><textarea aria-label="ABC text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="soft"></textarea></div><p class="sc-status" role="status"></p></div></div>'
+ '<div class="sc-source"><div class="sc-code"><pre aria-hidden="true"></pre><textarea aria-label="ABC text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="soft"></textarea></div></div></div><p class="sc-status" role="status"></p>'
  el.append(box)
  const q=s=>box.querySelector(s),area=q('textarea'),pre=q('pre'),pages=q('.sc-pages'),scroll=q('.sc-scroll'),mirror=document.createTextNode('')
  pre.append(mirror)
@@ -714,8 +733,8 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
  }
  const perf=performer({onstate:faces,onnote:(s,e)=>now(s??null,e)})
  function faces(){
-  const set=(k,on,label)=>{const b=q('[data-do='+k+']');if(!b)return;b.innerHTML=icon(on?k==='play'?'stop':'pause':'play',17)+'<span>'+label+'</span>';b.setAttribute('aria-label',(on?k==='play'?'Stop':'Pause':'Play')+' the '+label.toLowerCase());b.classList.toggle('sc-live',on)}
-  set('play',perf.on,'Notation');set('record',!!audio&&!audio.paused&&!snip,'Recording')
+  const set=(k,on,label)=>{const b=q('[data-do='+k+']');if(!b)return;b.innerHTML=icon(on?k==='play'?'stop':'pause':'play',17)+'<span class="sc-full">'+label+'</span><span class="sc-slim">'+(on?'Stop':'Play')+'</span>';b.setAttribute('aria-label',(on?k==='play'?'Stop':'Pause':'Play')+' the '+label.toLowerCase());b.classList.toggle('sc-live',on)}
+  box.classList.toggle('sc-playing',perf.on);set('play',perf.on,'Notation');set('record',!!audio&&!audio.paused&&!snip,'Recording')
  }
  let frame
  function follow(){
@@ -828,7 +847,7 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
   typedAt=t;if(kind!=='typing')perf.stop();else if(perf.on)perf.stop()
   if(!join)past.length=++step+1
   text=next;rows=times;order=null;sel=to
-  past[step]={text,rows,sel,kind}
+  past[step]={text,rows,sel,kind,origin}
   let cost=0;for(let i=past.length-1;i>0;i--){cost+=past[i].rows.byteLength;if(past.length-i>300||cost>6e7){past.splice(0,i);step-=i;break}}
   refresh()
  }
@@ -843,7 +862,7 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
  function travel(d){
   const to=past[step+d];if(!to)return
   step+=d;perf.stop()
-  const [x]=diff(text,to.text);text=to.text;rows=to.rows;order=null;typedAt=0
+  const [x]=diff(text,to.text);text=to.text;rows=to.rows;origin=to.origin;order=null;typedAt=0
   sel=x?{s:x[0],e:x[0]+x[2].length}:to.sel
   refresh();if(sel&&sel.e-sel.s<400)select(sel.s,sel.e);else select(null)
  }
@@ -869,15 +888,37 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
   else if(list.length){
    const x=list[0],what=text.slice(x.at,x.end).trim(),[,bar]=barOf({s:x.at})
    line.innerHTML='<span>'+(/^Unknown char/.test(x.text)&&what?'Skipped “'+esc(what.slice(0,12))+'”':esc(x.text))+' in '+(bar==='pick-up'?'the pick-up':bar)+(list.length>1?', and '+(list.length-1)+' more':'')+'.</span><button type="button" class="sc-b" data-do="show">Show</button>'
-  }else line.textContent=note
+  }else if(note)line.innerHTML=note
+  else{
+   const x=uneven();line.innerHTML=x?'<span>'+x.name[0].toUpperCase()+x.name.slice(1)+' has '+x.has+'; '+x.metre+' needs '+x.needs+(x.more?'. '+x.more+' more like this':'')+'.</span><button type="button" class="sc-b" data-do="show:'+x.s+':'+x.e+'">Show</button>':''
+  }
   if(A&&view.check())checking=setTimeout(check,30)
  }
- const say=t=>{note=t;q('.sc-status').textContent=t;setTimeout(()=>{if(note===t)note=''},6000)}
- const tell=()=>{clearTimeout(wrote);wrote=null;const k=key(header(text,'K')?.text);onchange?.({abc:text,notes:unpackNotes(rows),title:header(text,'T')?.text.trim()||'',meter:metreOf(text),mode:keyWord(k)})}
+ /** The first bar with too many or too few beats. Pick-ups, last bars and bars split by a repeat are left alone. */
+ function uneven(){
+  const list=tokens(text),bars=[]
+  let bar=null,sided=true
+  for(const t of list){
+   if(sounding(t)){bar??={s:t.s,open:sided};bar.e=t.e}
+   else if(t.k==='b'&&bar){const mark=text.slice(t.s,t.e);sided=/[:\]]|\|\||[12]/.test(mark);bars.push({...bar,open:bar.open||sided});bar=null}
+   else if(t.k==='f'&&!t.head)sided=true
+  }
+  const out=bars.filter(b=>{
+   const m=metreAt(b.s),v=m&&view.barAt(b.s);if(!v||v.sum==null)return false
+   b.m=m;b.off=v.sum-m[0]/m[1];b.sum=v.sum;return b.off>.004||b.off<-.004&&!b.open
+  }),x=out[0]
+  if(!x)return null
+  const eighths=x.m[1]>=8||(x.sum*4)%1,say=n=>+(n*(eighths?8:4)).toFixed(2)
+  return {s:x.s,e:x.e,name:barOf(x)[1],has:say(x.sum)+(eighths?' quaver':' crotchet')+(say(x.sum)===1?'':'s'),metre:x.m.join('/'),needs:say(x.m[0]/x.m[1]),more:out.length-1}
+ }
+ const say=(t,undo)=>{const line=note='<span>'+esc(t)+'</span>'+(undo?'<button type="button" class="sc-b" data-do="undo">Undo</button>':'');q('.sc-status').innerHTML=line;setTimeout(()=>{if(note===line){note='';if(!dead)check()}},undo?12000:6000)}
+ const tell=()=>{clearTimeout(wrote);wrote=null;const k=key(header(text,'K')?.text);onchange?.({abc:text,notes:unpackNotes(rows),title:titled(text),...onrenotate&&{made:{abc:origin.abc,notes:unpackNotes(origin.rows),fixes:origin.fixes}},guesses,meter:metreOf(text),mode:keyWord(k)})}
+ /** The key is a guess until someone picks or keeps it. */
+ const unsettled=()=>guesses?.[0]?.[1]<.7&&keyText(key(guesses[0][0]))===keyText(key(header(text,'K')?.text))
  function labels(){
   const k=key(header(text,'K')?.text),m=metreOf(text),t=q('.sc-title')
-  q('[data-do="panel:key"]').innerHTML='<span class="sr">Key: </span>'+esc(keyName(k))+icon('open',15);q('[data-do="panel:metre"]').innerHTML='<span class="sr">Metre: </span>'+esc(m)+icon('open',15)
-  if(document.activeElement!==t)t.value=header(text,'T')?.text.trim()||''
+  q('[data-do="panel:key"]').innerHTML='<span class="sr">Key: </span>'+'<span class="sc-full">'+esc(keyName(k))+'</span><span class="sc-slim">'+esc(brief(k))+'</span>'+(unsettled()?'<b class="sc-odd">?<span class="sr"> A guess</span></b>':'')+icon('open',15);q('[data-do="panel:metre"]').innerHTML='<span class="sr">Metre: </span>'+'<span class="sc-time">'+esc(m)+'</span>'+icon('open',15)
+  if(document.activeElement!==t)t.value=titled(text)
   q('[data-do=undo]').disabled=!step;q('[data-do=redo]').disabled=step>=past.length-1
   q('.sc-beat').innerHTML=beatName(m)
  }
@@ -920,14 +961,16 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
   const act=(d,t,s,cls='')=>'<button type="button" class="sc-act '+cls+'" data-do="'+d+'"><b>'+t+'</b><small>'+s+'</small></button>',pick=(id,label,list,v)=>'<label>'+label+'<select data-pick="'+id+'">'+list.map(([a,b])=>'<option value="'+esc(a)+'"'+(a===v?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select></label>'
   if(panel==='key'){
    const root=letters[k.root]+k.acc
-   host.innerHTML='<div class="sc-picks">'+pick('root','Key',[...new Set([...tonics,root])].map(t=>[t,pretty(t)]),root)+pick('mode','Mode',modes.map(m=>[m[0],m[1]]),k.mode[0])+'</div><p class="sc-tip">Choose a key or mode. You can then write the same notes in it, or move the tune to it.</p><div class="sc-acts">'+act('respell','','')+act('move','','')+'</div>'+
+   // Alternatives that share most of their notes. The right key is nearly always among them.
+   const likely=unsettled()?[...new Map([...guesses,[letters[k.root]+k.acc+(k.mode[1]==='major'?'mixolydian':'')]].map(g=>{const k=key(g[0]);return [keyText(k),k]})).entries()]:[]
+   host.innerHTML=(likely.length?'<div class="sc-likely"><p>This key is a guess. Which note does the tune come home to?</p>'+likely.map(([t,k],i)=>'<button type="button" class="sc-b" data-do="likely:'+esc(t)+'">'+(i?'':'Keep ')+esc(keyName(k))+'</button>').join('')+'</div>':'')+'<div class="sc-picks">'+pick('root','Key',[...new Set([...tonics,root])].map(t=>[t,pretty(t)]),root)+pick('mode','Mode',modes.map(m=>[m[0],m[1]]),k.mode[0])+'</div><p class="sc-tip">Choose a key or mode. You can then write the same notes in it, or move the tune to it.</p><div class="sc-acts">'+act('respell','','')+act('move','','')+'</div>'+
    '<div class="sc-shift" role="group" aria-label="Transpose"><span>Move all notes</span>'+tool('shift:-12','Down an octave','−8ve')+tool('shift:-1','Down a semitone','−1')+tool('shift:1','Up a semitone','+1')+tool('shift:12','Up an octave','+8ve')+'</div>'
    aim()
   }
   if(panel==='metre'){
-   const m=same(metreOf(text)),edited=text!==base
+   const m=same(metreOf(text)),edited=origin.fixes?.length||text!==origin.abc
    host.innerHTML='<div class="sc-picks">'+pick('metre','Metre',[...new Set([...metres,m])].map(x=>[x,x]),m)+'</div><div class="sc-acts">'+
-   (onrenotate?act('rebar','Write out again','Bar lines are worked out afresh from the recording.'+(edited?' This replaces your edits. Undo brings them back.':''),'sc-main-act'):'')+act('meter','Change the signature only','Notes and bar lines stay where they are')+'</div>'+
+   (onrenotate?act('rebar','Write out again','Bar lines are worked out afresh from the recording.'+(edited?' Notes you changed, added or deleted stay that way. Lengths you changed are worked out again.':''),'sc-main-act'):'')+act('meter','Change the signature only','Notes and bar lines stay where they are')+'</div>'+
    (onrenotate?'<div class="sc-shift" role="group" aria-label="Move every bar line by a quaver"><span>Bar lines in the wrong place? Move them a quaver</span>'+tool('slide:-1','Bar lines a quaver earlier',glyph('prev')+'Earlier')+tool('slide:1','Bar lines a quaver later','Later'+glyph('next'))+'</div>':'')
   }
   if(panel==='export')host.innerHTML='<div class="sc-acts sc-files">'+act('file:abc','ABC file','For other music apps')+act('file:copy','Copy ABC','Paste it anywhere')+act('file:midi','MIDI','To play or arrange')+act('file:svg','Picture','Sheet music as SVG')+act('file:print','Print','Or save as PDF')+'</div>'
@@ -949,6 +992,7 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
   panel(k){panel=panel===k?'':k;draw()},
   respell(){const k=aimed();rewrite(rekey(text,{to:keyText(k)}),'Written in '+keyName(k)+'. It sounds the same.');draw()},
   move(){const from=key(header(text,'K')?.text),k=aimed(),n=mod(k.pc-from.pc+5,12)-5;rewrite(rekey(text,{semis:n,to:keyText(k)}),'Transposed to '+keyName(k)+'.');draw()},
+  likely(t){const k=key(t),now=key(header(text,'K')?.text);guesses=null;if(keyText(k)===keyText(now)){tell();panel='';labels();draw()}else{panel='';rewrite(rekey(text,{to:keyText(k)}),'Written in '+keyName(k)+'. It sounds the same.');draw()}},
   shift(n){const at=scroll.scrollTop;rewrite(rekey(text,{semis:+n}));scroll.scrollTop=at;draw()},
   meter(){const v=picked('metre');rewrite(setField(text,'M',v),'Marked '+v+'. The bar lines have not moved.');draw()},
   rebar(){
@@ -964,16 +1008,22 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
    q('.sc-panel').querySelectorAll('button').forEach(b=>b.disabled=true)
    const seen=text
    try{
-    const r=await onrenotate({...o,mode:k.none?undefined:keyWord(k)})
+    const r=await onrenotate({...o,mode:k.none?undefined:keyWord(k),abc:text,notes:unpackNotes(rows),made:origin&&{abc:origin.abc,notes:unpackNotes(origin.rows),fixes:origin.fixes}})
     if(dead)return
     if(text!==seen)return draw()
     if(!r?.abc)throw Error('notate')
-    const name=header(text,'T')?.text,t=splice(r.abc,packNotes(r.notes),[...name!=null?setField(r.abc,'T',name):[],...o.meter!==r.meter?setField(r.abc,'M',o.meter):[]])
-    panel=stay;sel=null;commit(t.text,t.rows,{to:null});base=text;draw();say(msg)
+    const name=header(text,'T')?.text,edited=text!==origin.abc||r.fixes?.length,t=splice(r.abc,packNotes(r.notes),[...name!=null?setField(r.abc,'T',name):[],...o.meter!==r.meter?setField(r.abc,'M',o.meter):[]])
+    // Notes that were checked by hand stay checked.
+    const right=new Set();for(let i=0;i<rows.length;i+=W)if(!rows[i+5])right.add(rows[i+2]+':'+rows[i+4])
+    for(let i=0;i<t.rows.length;i+=W)if(right.has(t.rows[i+2]+':'+t.rows[i+4]))t.rows[i+5]=0
+    panel=stay;sel=null;origin={abc:t.text,rows:t.rows,fixes:r.fixes};commit(t.text,t.rows,{to:null});draw()
+    say(msg+(r.lost?' '+(r.lost===1?'One change of yours':r.lost+' of your changes')+' could not be kept.':edited&&r.fixes?.length?' Your changes to the notes were kept.':''),true)
    }catch(e){if(!dead){console.warn(e);draw();say('It could not be written out like that. Nothing has changed.')}}
   },
   file:k=>send(k),
-  show(){const x=view.problems()[0];if(x){area.focus();area.setSelectionRange(x.at,x.end);reveal(x.at);sel={s:x.at,e:x.end};view.show(x.at)}},
+  show(s,e){
+   if(s){const t=tokensIn(text,+s,+s+1)[0];anchor=t;select(+s,+e);return void view.find(+s,+e)[0]?.x.node.scrollIntoView({block:'center'})}
+   const x=view.problems()[0];if(x){area.focus();area.setSelectionRange(x.at,x.end);reveal(x.at);sel={s:x.at,e:x.end};view.show(x.at)}},
   doubt(){
    const v=doubts(),c=sel?.s??-1,at=v.find(s=>s>c)??v[0],t=at!=null&&tokensIn(text,at,at+1).find(sounding);if(!t)return
    anchor=t;select(t.s,t.e,{sound:true})
@@ -982,7 +1032,7 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
   sure(){const t=chosen()[0];trust(t.s,t.e);view.stamps();tell();doubts().length?deeds.doubt():marks()},
   retry(){q('.sc-fail').remove();load()}
  }
- const slug=()=>(header(text,'T')?.text||'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,60)||'tune'
+ const slug=()=>titled(text).replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,60)||'tune'
  async function send(k){
   const out=(blob,ext)=>{const name=slug()+'.'+ext;if(onexport?.(ext,blob,name)!==true)save(blob,name)}
   try{
@@ -1003,7 +1053,7 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
  /* Input */
  box.addEventListener('click',e=>{
   const b=e.target.closest('[data-do]');if(!b)return
-  const [k,v]=b.dataset.do.split(':');deeds[k](v)
+  const [k,...v]=b.dataset.do.split(':');deeds[k](...v)
  })
  // Keep the keyboard on the notes while their buttons are used.
  q('.sc-notes').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()})
@@ -1047,9 +1097,11 @@ export function createEditor(el,{abc='',notes=[],audio,title,onchange,onexport,o
  load()
  return {
   get abc(){return text},get notes(){return unpackNotes(rows)},
-  set({abc,notes=[]}){perf.stop();open(abc,notes);panel='';draw();refresh();view.clear();view.set(text);marks();requestAnimationFrame(()=>view.stamps())},
+  set({abc,notes=[],made}){perf.stop();open(abc,notes,made);panel='';draw();refresh();view.clear();view.set(text);marks();requestAnimationFrame(()=>view.stamps())},
   play:begin,stop(){perf.stop();if(snip)audio.pause()},
   svg:()=>picture(text),print:()=>paper(text),
+  /** Report changes that are still waiting to be reported. */
+  flush(){if(wrote)tell()},
   destroy(){
    if(dead)return
    if(wrote)tell()

@@ -63,6 +63,8 @@ function stream(rate,sample=false,notes=true){
 async function feed(source,{mode,sample,onupdate,signal}){
  const {rate,length}=source,step=rate*5,duration=length/rate
  if(length<rate)throw Error('short')
+ // The engine holds six hours.
+ if(duration>21600)throw Error('session_limit')
  // Early notes cost more than all the rest, so read them only where they are shown and the wait stays short.
  const s=stream(rate,sample,!!onupdate&&mode==='transcribe'&&duration<=600)
  let done=false
@@ -110,15 +112,14 @@ async function wipe(id){
 }
 /**
  * Recordings that never became sessions, newest first. complete marks those that were analysed but not saved: these
- * lapse after a week, and short ones as soon as there is a newer one. Whatever is saved, discarded or lapsed is deleted here.
+ * lapse after a week. Whatever is saved, discarded or lapsed is deleted here.
  */
 export async function drafts(){
- const out=[];let later=false
+ const out=[]
  for(const d of (await list().catch(()=>[])).sort((a,b)=>b.date-a.date)){
   const {id,mode,date,seconds,marks,complete=false}=d
-  if(d.done||complete&&(later&&seconds<60||Date.now()-date>6048e5)){if(!opened.has(id))await wipe(id).catch(()=>{})}
+  if(d.done||complete&&Date.now()-date>6048e5){if(!opened.has(id))await wipe(id).catch(()=>{})}
   else out.push({id,mode,date,seconds,marks,complete})
-  later||=complete&&!d.done
  }
  return out
 }
