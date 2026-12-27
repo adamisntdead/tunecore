@@ -4,7 +4,7 @@
 
 ## 0.9.1 development checks
 
-The [preview](../docs/web.md) uses the 0.9.1 engine. API v1 is unchanged. The SDK now has Swift simulator and Android emulator exercises that run generated audio through the platform bindings. The accelerated one-hour lifecycle test processes 43,200,000 samples and 719 overlapping windows, with ten seconds of generated music every ten minutes and silence elsewhere. This checks accounting and state transitions. It does not measure continuous music, capture reliability or battery life.
+The [preview](../docs/web.md) uses the 0.9.1 engine with the additions below. API v1 only gained optional fields and the notate operation. The SDK now has Swift simulator and Android emulator exercises that run generated audio through the platform bindings. The accelerated one-hour lifecycle test processes 43,200,000 samples and 719 overlapping windows, with ten seconds of generated music every ten minutes and silence elsewhere. This checks accounting and state transitions. It does not measure continuous music, capture reliability or battery life.
 
 | Development comparison | 0.9.0 | 0.9.1 |
 |---|---:|---:|
@@ -23,6 +23,53 @@ python -m tools.eval_dsp --first 78000 --count 80
 python -m tools.eval_anchor AUDIO_DIR
 python -m tools.eval_missing index.json AUDIO_DIR
 python -m tools.compare OLD_LIB NEW_LIB target/library.tcd AUDIO_DIR
+~~~
+
+## Web app checks on generated audio
+
+These figures come from synthesised clips made from catalogue settings with varied tempo, tuning, slips, noise and timbre. **No recording of a real player was used to fit or test the confidence words or the notation.** Real instruments, rooms and phones will be harder. Treat the numbers as regression checks.
+
+The confidence model in [evidence.mjs](../web/evidence.mjs) was fitted on 390 clips and scored on 820, split by tune. The 385 whole clips of the test split gave the following results. The [full output](tests/results/evidence.txt) has both splits.
+
+| Test split | Result |
+|---|---|
+| Right tune first, tune in the catalogue | 191 of 210. In the first three, 195 |
+| The same when the setting played was in the catalogue | 142 of 147 |
+| The same when another setting was played | 49 of 63 |
+| Named a tune when the real one had been removed | 8 of 100, of which 6 were versions or relatives |
+| Named a tune for random notes, noise or speech | 0 of 75 |
+| “Strong” was right | 137 of 141 |
+| “Likely” was right | 35 of 44 |
+| “Possible” was right | 16 of 35 |
+| “Weak” was right | 3 of 130 |
+
+The longest test stream with nothing to find, about 50 minutes, did collect one wrong Strong candidate. Long recordings of music outside the catalogue need more care than short ones.
+
+Notation was checked on held-out catalogue tunes, performed by simulation and compared with the original after a round trip. Every bar added up and every note kept its place in the recording.
+
+| Notation, share right | Exact note times, 300 tunes | Tracked from audio, 100 tunes |
+|---|---:|---:|
+| Metre, no hint | 92.0% | 91.0% |
+| Key and mode, no hint | 78.0% | 79.0% |
+| Bar lines, no hint | 86.7% | 76.0% |
+| Metre, catalogue hint | 97.3% | 98.0% |
+| Key and mode, catalogue hint | 97.3% | 99.0% |
+| Bar lines, catalogue hint | 88.7% | 80.0% |
+| Note errors, no hint | 14.4% | 19.0% |
+
+The same note played twice in a row leaves only a small dip in the sound, and the tracker alone used to join most of these. The engine now reports each possible repeat with the odds from the audio, and the notation step weighs them against rhythm, bar position and the notes around them. On the 100 audio tunes this took note errors from 23.9% to 19.0%, right metre from 82% to 91% and right bar lines from 66% to 76%. About one tune in eight got slightly worse.
+
+The editor's ? marks cover about 5% of written notes. In the simulation about a third of the marked notes were wrong, against one in twenty overall, and the marks caught about 30% of the wrong notes. Most mistakes are therefore still unmarked.
+
+Polkas and strathspeys are the weakest. Bar lines in the wrong place are common enough that the editor has a control to move them.
+
+The search now keeps at least eight different tunes for the detailed comparison where it has them, so a tune with many settings cannot hide its rivals. The generated key-shift table is unchanged. The recorded top-pick figures below predate this and were not repeated.
+
+~~~sh
+node tools/calibrate.mjs run index.json target/wasm32-unknown-unknown/release/tunecore.wasm OUT_DIR
+node tools/calibrate.mjs fit OUT_DIR shipped
+node tools/eval_notation.mjs index.json --split test --n 300
+node tools/eval_notation.mjs index.json --split test --n 100 --audio
 ~~~
 
 ## Earlier 0.9.0 baseline
@@ -46,7 +93,8 @@ Local release build with rustc 1.100.1, Linux x86-64 on a shared Xeon Platinum 8
 
 | Asset | Bytes | gzip -9 bytes |
 |---|---:|---:|
-| WebAssembly module, excluding JS | 441,369 | 176,305 |
+| WebAssembly module, excluding JS, 0.9.0 | 441,369 | 176,305 |
+| The same with live notes and notation | 585,496 | 229,186 |
 | Recognition pack TCD1 | 9,082,391 | 3,060,860 |
 | Optional notation and alignment pack TCS1 | 20,878,711 | 6,731,585 |
 
@@ -75,7 +123,7 @@ python -m tools.eval_notes AUDIO_DIR ANNOTATIONS_DIR > target/notes.csv
 python -m tools.eval_missing index.json AUDIO_DIR > target/missing.csv
 ~~~
 
-CI exercises the native ABI against the reference fixture with different stream chunk sizes, non-native sampling, catalogue rejection, transcription independence, MIDI export, ABC, archive lookup, foreground filtering, repeated bars, error handling, library edits and pitch preservation on a sine wave. Host macOS runs a Swift smoke test and type-checks against the simulator SDK. Linux runs a JVM/JNI smoke test and cross-links the Android libraries. Web coverage includes raw WASM and a Chromium module worker. Host tests do not validate device audio capture or real-time scheduling.
+CI exercises the native ABI against the reference fixture with different stream chunk sizes, non-native sampling, catalogue rejection, transcription independence, MIDI export, ABC, archive lookup, foreground filtering, repeated bars, error handling, library edits and pitch preservation on a sine wave. Host macOS runs a Swift smoke test and type-checks against the simulator SDK. Linux runs a JVM/JNI smoke test and cross-links the Android libraries. Web coverage includes raw WASM, a Chromium module worker, the catalogue and ranking modules in Node, and the whole app offline in Chromium with a simulated microphone. Host tests do not validate device audio capture or real-time scheduling.
 
 ## Proposed release gates
 

@@ -11,8 +11,78 @@ pub struct Session {
     rows: Vec<Vec<Hit>>,
     windows: Vec<Value>,
     tune: Vec<f32>,
+    picks: usize,
+    live: Option<Live>,
+}
+/// A quick rough track that runs about a second behind the player. `finish` does not use it.
+#[derive(Default)]
+struct Live {
+    track: Track,
+    /// Frame of the first value in `track`.
+    from: usize,
+    /// Frames read so far.
+    read: usize,
+    /// End of the last note given out.
+    settled: usize,
+}
+impl Live {
+    /// Frames read each time, extra frames after them, and frames before them for context.
+    const HOP: usize = 200;
+    const EDGE: usize = 60;
+    const PAST: usize = 100;
+    fn step(&mut self, buffer: &[f32], base: usize, out: &mut Vec<Event>) {
+        let end = (base + buffer.len()) / 60;
+        if end < self.read + Self::HOP + Self::EDGE {
+            return;
+        }
+        let a = self.read.saturating_sub(Self::PAST).max(base.div_ceil(60));
+        let goal = end - Self::EDGE;
+        let part = track(&buffer[a * 60 - base..]);
+        let span = self.read - a..goal - a;
+        self.track
+            .pitch
+            .extend_from_slice(&part.pitch[span.clone()]);
+        self.track.attack.extend_from_slice(&part.attack[span]);
+        self.read = goal;
+        for (x, y, m) in self.track.events() {
+            let (x, y) = ((x + self.from).max(self.settled), y + self.from);
+            // The last note may still be sounding. Break up a drone after ten seconds.
+            if y + 8 > goal && y < x + 2000 {
+                break;
+            }
+            if y > x + 2 {
+                out.push((x, y, m));
+                self.settled = y
+            }
+        }
+        let quiet = self
+            .track
+            .pitch
+            .iter()
+            .rev()
+            .take_while(|m| **m == 0)
+            .count();
+        if quiet > 40 {
+            self.settled = self.settled.max(goal - 20)
+        }
+        let drop = self
+            .settled
+            .saturating_sub(self.from + 10)
+            .min(self.track.pitch.len());
+        self.track.pitch.drain(..drop);
+        self.track.attack.drain(..drop);
+        self.from += drop
+    }
 }
 impl Session {
+    /// Report up to `picks` candidates per window. Grouping always reads the first three.
+    pub fn new(picks: usize, live: bool) -> Self {
+        Session {
+            picks,
+            live: live.then(Live::default),
+            ..Session::default()
+        }
+    }
     pub fn len(&self) -> usize {
         self.base + self.buffer.len()
     }
@@ -21,8 +91,9 @@ impl Session {
         while self.next + 120000 <= end {
             if let Some(db) = db {
                 let i = self.next - self.base;
-                let (t, h) = db.identify(&self.buffer[i..i + 120000]);
+                let (t, mut h) = db.identify(&self.buffer[i..i + 120000], self.picks.max(3));
                 self.windows.push(json!({"start":self.next/60,"tuning_cents":t,"picks":h.iter().map(|v|v.json(db)).collect::<Vec<_>>()}));
+                h.truncate(3);
                 self.rows.push(h)
             }
             self.next += 60000;
@@ -39,6 +110,7 @@ impl Session {
             self.track
                 .attack
                 .extend_from_slice(&part.attack[first..after]);
+            self.track.dip.extend_from_slice(&part.dip[first..after]);
             self.tune.push(part.tuning);
             self.tracked = b;
         }
@@ -51,11 +123,19 @@ impl Session {
             return Err("session_limit");
         }
         let pos = self.windows.len();
+        let mut notes = vec![];
         for chunk in x.chunks(12000) {
             self.buffer.extend_from_slice(chunk);
+            if let Some(live) = &mut self.live {
+                live.step(&self.buffer, self.base, &mut notes)
+            }
             self.consume(db, false)
         }
-        Ok(json!({"samples":self.len(),"windows":&self.windows[pos..]}))
+        let mut out = json!({"samples":self.len(),"windows":&self.windows[pos..]});
+        if self.live.is_some() {
+            out["notes"] = json!(notes)
+        }
+        Ok(out)
     }
     pub fn finish(mut self, db: Option<&Db>) -> Res<Value> {
         if self.len() < 12000 {
@@ -86,7 +166,7 @@ impl Session {
         }
         let phrases = motifs(&self.track.pitch, &clock);
         Ok(
-            json!({"frame_ms":5,"samples":self.len(),"windows":self.windows,"groups":groups,"timeline":timeline,"events":events,"ornaments":marks,"pulse_frames":clock,"phrases":phrases,"block_tuning_cents":self.tune}),
+            json!({"frame_ms":5,"samples":self.len(),"windows":self.windows,"groups":groups,"timeline":timeline,"events":events,"ornaments":marks,"strikes":self.track.strikes(),"pulse_frames":clock,"phrases":phrases,"block_tuning_cents":self.tune}),
         )
     }
 }

@@ -6,6 +6,8 @@ pub type Event = (usize, usize, u8);
 pub struct Track {
     pub pitch: Vec<u8>,
     pub attack: Vec<f32>,
+    /// How far the harmonics of the note drop for an instant, from 0 to 1.
+    pub dip: Vec<f32>,
     pub tuning: f32,
 }
 fn sigmoid(v: f32) -> f32 {
@@ -112,6 +114,7 @@ pub fn track(x: &[f32]) -> Track {
         return Track {
             pitch: vec![0; n],
             attack: vec![0.; n],
+            dip: vec![0.; n],
             tuning: 0.,
         };
     }
@@ -125,6 +128,7 @@ pub fn track(x: &[f32]) -> Track {
     let mut rms = vec![0.; n];
     let mut flux = vec![0.; n];
     let mut prev = [0.; 310];
+    let mut loud = vec![[0f32; 52]; n];
     let bins: Vec<_> = (42..94)
         .map(|p| {
             let base = 440. * 2f32.powf((p as f32 + t - 69.) / 12.) * 2048. / 12000.;
@@ -159,6 +163,13 @@ pub fn track(x: &[f32]) -> Track {
             rms[i] += *y * *y
         }
         rms[i] = rms[i].sqrt();
+        for (y, b) in loud[i].iter_mut().zip(&bins) {
+            *y = b[..5]
+                .iter()
+                .filter(|b| **b < 1024)
+                .map(|&b| short.mag(b).sqrt())
+                .sum()
+        }
         for (j, y) in prev.iter_mut().enumerate() {
             let v = short.mag(10 + j * 3).powf(0.68);
             if i > 0 {
@@ -296,9 +307,21 @@ pub fn track(x: &[f32]) -> Track {
         }
         j = back[i][j] as usize
     }
+    let dip = (0..n)
+        .map(|i| {
+            if pitch[i] == 0 {
+                return 0.;
+            }
+            let y = |k: usize| loud[k][pitch[i] as usize - 42];
+            let top = |a: usize, b: usize| (a..b).map(y).fold(0., f32::max);
+            let side = top(i.saturating_sub(10), i + 1).min(top(i, (i + 11).min(n)));
+            1. - y(i) / (side + 1e-6)
+        })
+        .collect();
     Track {
         pitch,
         attack,
+        dip,
         tuning: t * 100.,
     }
 }
@@ -322,7 +345,8 @@ fn peaks(u: &[f32], a: usize, b: usize, height: f32, prom: f32, distance: usize)
     out
 }
 impl Track {
-    pub fn events(&self) -> Vec<Event> {
+    // Pitch runs without flickers.
+    fn smooth(&self) -> Vec<Event> {
         let mut p = self.pitch.clone();
         for (i, v) in p.iter_mut().enumerate() {
             let mut w = [0; 5];
@@ -338,11 +362,32 @@ impl Track {
                 p[a..b].fill(m)
             }
         }
+        runs(&p).into_iter().filter(|r| r.2 > 0).collect()
+    }
+    /// Places inside a note where the same pitch may be struck again, with log odds.
+    pub fn strikes(&self) -> Vec<(usize, f32)> {
+        // Fitted on simulated takes of the training tunes.
+        let step = |x: f32| 1. / (1. + (-x).exp());
         let mut out = vec![];
-        for (a, b, m) in runs(&p) {
-            if m == 0 {
-                continue;
+        for (a, b, _) in self.smooth() {
+            for t in peaks(&self.attack, a, b, 0.9, 0.1, 8) {
+                let dip = self.dip[t.saturating_sub(4)..(t + 5).min(self.dip.len())]
+                    .iter()
+                    .copied()
+                    .fold(0., f32::max);
+                let odds = -5.27
+                    + 4.18 * step((self.attack[t] - 1.4) / 0.1)
+                    + 2.28 * step((dip - 0.06) / 0.025);
+                if t - a >= 10 && b - t >= 10 && odds > -4.5 {
+                    out.push((t, (odds * 100.).round() / 100.))
+                }
             }
+        }
+        out
+    }
+    pub fn events(&self) -> Vec<Event> {
+        let mut out = vec![];
+        for (a, b, m) in self.smooth() {
             let mut s = a;
             for t in peaks(&self.attack, a, b, 2.2, 1.36, 14) {
                 if t - a >= 13 && b - t >= 13 {

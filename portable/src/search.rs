@@ -140,7 +140,26 @@ impl Db {
             }
         }
     }
-    pub fn identify(&self, x: &[f32]) -> (f32, Vec<Hit>) {
+    /// The best settings, then the best of further tunes until there are eight tunes to compare.
+    /// Without this, one tune with many settings would leave no rivals.
+    fn shortlist(&self, mut rows: Vec<Hit>) -> Vec<Hit> {
+        let n = rows.len();
+        top(&mut rows, n);
+        let mut ids = vec![];
+        let mut count = 0;
+        rows.retain(|h| {
+            let tid = self.settings[h.id].tid;
+            let new = !ids.contains(&tid);
+            let keep = count < 14 || new && ids.len() < 8;
+            count += 1;
+            if new && keep {
+                ids.push(tid)
+            }
+            keep
+        });
+        rows
+    }
+    pub fn identify(&self, x: &[f32], limit: usize) -> (f32, Vec<Hit>) {
         if x.len() != 120000 || x.iter().all(|v| v.abs() < 1e-6) {
             return (0., vec![]);
         }
@@ -170,7 +189,7 @@ impl Db {
                 self.propose(&sample(&c, step, Some(phase)), &mut scores)
             }
             scores.retain(|v| v.score > -999.);
-            top(&mut scores, 14);
+            let scores = self.shortlist(scores);
             let fine = sample(&c, step, None);
             for h in scores {
                 let s = &self.settings[h.id];
@@ -194,7 +213,7 @@ impl Db {
                 true
             }
         });
-        hits.truncate(3);
+        hits.truncate(limit);
         if hits.first().is_some_and(|h| h.score < 0.5) {
             hits.clear()
         }

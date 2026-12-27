@@ -11,7 +11,7 @@ fn main() {
             .map(|p| f32::from_le_bytes(p.try_into().unwrap()))
             .collect();
         let now = Instant::now();
-        let (_, hits) = db.identify(&x);
+        let (_, hits) = db.identify(&x, 3);
         println!(
             "{} {} {}",
             hits.first().map(|h| db.settings[h.id].tid).unwrap_or(0),

@@ -5,6 +5,7 @@ mod domain;
 mod filter;
 pub mod melody;
 mod music;
+mod notation;
 mod practice;
 mod resample;
 pub mod search;
@@ -100,7 +101,7 @@ impl Engine {
                 if data.len() != 480000 {
                     return Err("ten_seconds");
                 }
-                let (t, h) = d.identify(&floats(data)?);
+                let (t, h) = d.identify(&floats(data)?, 3);
                 json!({"status":if h.is_empty(){"unknown"}else{"provisional"},"tuning_cents":t,"picks":h.iter().map(|v|v.json(d)).collect::<Vec<_>>()})
             }
             "start" => {
@@ -114,7 +115,15 @@ impl Engine {
                         .and_then(|v| usize::try_from(v).ok())
                         .ok_or("rate")?,
                 };
-                self.session = Some((Session::default(), resample::Rate::new(hz)?, hz));
+                let picks = match req.get("picks") {
+                    None => 3,
+                    Some(x) => x.as_u64().filter(|n| (3..=10).contains(n)).ok_or("picks")? as usize,
+                };
+                let live = match req.get("live") {
+                    None => false,
+                    Some(x) => x.as_bool().ok_or("live")?,
+                };
+                self.session = Some((Session::new(picks, live), resample::Rate::new(hz)?, hz));
                 json!({})
             }
             "push" => {
@@ -161,6 +170,12 @@ impl Engine {
             }
             "abc" => {
                 json!({"abc":music::abc(&music::events(&req["events"])?,match req.get("pulse"){Some(v)=>v.as_u64().ok_or("pulse")?,None=>32}.try_into().map_err(|_|"pulse")?)?})
+            }
+            "notate" => notation::notate(req)?,
+            #[cfg(feature = "train")]
+            "weights" => {
+                *notation::TRIAL.write().map_err(|_| "weights")? = floats(data)?;
+                json!({})
             }
             "focus" => {
                 if data.len() > 480000 * 4 {

@@ -1,0 +1,66 @@
+node tools/calibrate.mjs fit OUT_DIR shipped, 2026-12-27. All 820 planned clips. All audio generated.
+clips 770 sets 50 
+fitted  {"bias":-8.5,"w":[3.8,2.31,10.03,1.29,0.87,0.2,-0.94]} 
+shipped {"bias":-8.37,"w":[3.96,2.13,8.66,1.37,0.79,0.49,-1.04]}
+
+== fit split, whole clips ==
+all            top1 91.4% (192/210) top3 95.2% (200/210) top6 95.2% (200/210) | match 164 unsure 33 none 13
+exact setting  top1 94.9% (149/157) top3 98.1% (154/157) top6 98.1% (154/157) | match 131 unsure 19 none 7
+other setting  top1 81.1% (43/53) top3 86.8% (46/53) top6 86.8% (46/53) | match 33 unsure 14 none 6
+missing        false match 3.0% (3/100) unsure 25 none 72 | of the false matches, versions or relatives 2
+random         false match 0.0% (0/40) unsure 0 none 40 
+noise          false match 0.0% (0/10) unsure 0 none 10 
+speech         false match 0.0% (0/25) unsure 0 none 25 
+present, but matched to another tune 1.9% (4/210)
+whole clips: Brier 0.0648 (always the base rate: 0.2490)
+  Strong    right 98.5% (131/133) mean confidence 0.97
+  Likely    right 80.4% (41/51) mean confidence 0.79
+  Possible  right 45.2% (14/31) mean confidence 0.41
+  Weak      right 4.1% (6/146) mean confidence 0.09
+  tenths: .0 2/98  .1 3/38  .2 4/15  .3 3/10  .4 6/12  .5 2/4  .6 9/12  .7 8/13  .8 24/26  .9 131/133
+every prefix: Brier 0.0730 (always the base rate: 0.2495)
+  Strong    right 98.5% (406/412) mean confidence 0.97
+  Likely    right 86.8% (164/189) mean confidence 0.78
+  Possible  right 49.7% (77/155) mean confidence 0.41
+  Weak      right 5.7% (31/541) mean confidence 0.10
+  tenths: .0 6/318  .1 17/172  .2 17/81  .3 16/44  .4 28/49  .5 24/32  .6 36/43  .7 39/51  .8 89/95  .9 406/412
+cut 0.5 precision 92.6% (174/188) found 82.9% (174/210) false alarms 4.6% (8/175)
+cut 0.6 precision 93.5% (172/184) found 81.9% (172/210) false alarms 4.0% (7/175)
+cut 0.7 precision 94.8% (163/172) found 77.6% (163/210) false alarms 2.9% (5/175)
+cut 0.8 precision 97.5% (155/159) found 73.8% (155/210) false alarms 0.6% (1/175)
+cut 0.9 precision 98.5% (131/133) found 62.4% (131/210) false alarms 0.0% (0/175)
+match by number of windows: 1: 108/210  2: 126/179  3: 111/152  4: 83/105  5: 59/74  6: 30/37
+one stream of 613 windows with nothing to find: unsure Possible 0.58, Possible 0.48, Possible 0.45, Possible 0.35, Weak 0.23, Weak 0.19
+sessions of 120 windows: tunes found at the match level 54.4% (967/1776) wrong among those named 1.2% (12/979)
+
+== test split, whole clips ==
+all            top1 91.0% (191/210) top3 92.9% (195/210) top6 92.9% (195/210) | match 166 unsure 28 none 16
+exact setting  top1 96.6% (142/147) top3 97.3% (143/147) top6 97.3% (143/147) | match 127 unsure 14 none 6
+other setting  top1 77.8% (49/63) top3 82.5% (52/63) top6 82.5% (52/63) | match 39 unsure 14 none 10
+missing        false match 8.0% (8/100) unsure 23 none 69 | of the false matches, versions or relatives 6
+random         false match 0.0% (0/40) unsure 2 none 38 
+noise          false match 0.0% (0/10) unsure 0 none 10 
+speech         false match 0.0% (0/25) unsure 0 none 25 
+present, but matched to another tune 0.5% (1/210)
+whole clips: Brier 0.0673 (always the base rate: 0.2479)
+  Strong    right 97.2% (137/141) mean confidence 0.97
+  Likely    right 79.5% (35/44) mean confidence 0.79
+  Possible  right 45.7% (16/35) mean confidence 0.41
+  Weak      right 2.3% (3/130) mean confidence 0.09
+  tenths: .0 2/82  .1 1/41  .2 1/12  .3 8/14  .4 2/8  .5 5/8  .6 2/6  .7 13/14  .8 20/24  .9 137/141
+every prefix: Brier 0.0731 (always the base rate: 0.2470)
+  Strong    right 97.3% (461/474) mean confidence 0.97
+  Likely    right 83.4% (151/181) mean confidence 0.78
+  Possible  right 42.9% (63/147) mean confidence 0.40
+  Weak      right 4.6% (21/452) mean confidence 0.10
+  tenths: .0 5/249  .1 13/165  .2 11/72  .3 18/41  .4 17/40  .5 20/32  .6 29/45  .7 40/45  .8 82/91  .9 461/474
+cut 0.5 precision 91.7% (177/193) found 84.3% (177/210) false alarms 7.4% (13/175)
+cut 0.6 precision 93.0% (172/185) found 81.9% (172/210) false alarms 6.9% (12/175)
+cut 0.7 precision 95.0% (170/179) found 81.0% (170/210) false alarms 4.6% (8/175)
+cut 0.8 precision 95.2% (157/165) found 74.8% (157/210) false alarms 4.0% (7/175)
+cut 0.9 precision 97.2% (137/141) found 65.2% (137/210) false alarms 1.7% (3/175)
+match by number of windows: 1: 121/210  2: 133/180  3: 121/147  4: 95/112  5: 62/72  6: 38/44
+one stream of 619 windows with nothing to find: match Strong 0.97, Likely 0.88, Likely 0.73, Likely 0.69, Likely 0.66, Likely 0.61
+sessions of 120 windows: tunes found at the match level 54.3% (951/1750) wrong among those named 2.2% (21/972)
+
+sets: section count right 100.0% (50/50) tunes right and in order 100.0% (50/50) tunes found 100.0% (87/87) start error s: median 1.43 worst 28.55

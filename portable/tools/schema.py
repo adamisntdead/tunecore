@@ -27,7 +27,7 @@ shift = {"type":"integer","minimum":-5,"maximum":6}
 meta = dict(tid=text,sid=text,title=text,mode=text,meter=text,dance=text,shift=shift)
 defs = {
     "pick": obj(**meta,score=num),
-    "window": obj(start=time,tuning_cents=num,picks={**array(ref("pick")),"maxItems":3}),
+    "window": obj(start=time,tuning_cents=num,picks={**array(ref("pick")),"maxItems":10}),
     "item": obj(part=text,quality=num,edges=array(time),
                 observed=array({"type":"integer","minimum":0,"maximum":127})),
     "position": obj(reference={"type":"integer"}, pitch_class={"type":["integer","null"],"minimum":0,"maximum":11},
@@ -47,6 +47,7 @@ schema = {
           windows=array(ref("window")),groups=array(ref("group")),timeline=array(ref("span")),
           events=array(row(time,time,pitch)),
           ornaments=array(row({"enum":["cut","roll","treble","triplet"]},time,time,pitch)),
+          strikes=array(row(time,num)),
           pulse_frames=array(num),phrases=array(row(num,time,time,time,time)),block_tuning_cents=array(num))
 }
 target = Path(__file__).resolve().parents[1]/"contracts/analysis.schema.json"

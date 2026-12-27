@@ -59,7 +59,7 @@
           "items": {
             "$ref": "#/$defs/pick"
           },
-          "maxItems": 3
+          "maxItems": 10
         }
       },
       "required": [
@@ -379,6 +379,24 @@
         "minItems": 4
       }
     },
+    "strikes": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4320000
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "items": false,
+        "minItems": 2
+      }
+    },
     "pulse_frames": {
       "type": "array",
       "items": {
@@ -433,6 +451,7 @@
     "timeline",
     "events",
     "ornaments",
+    "strikes",
     "pulse_frames",
     "phrases",
     "block_tuning_cents"

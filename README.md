@@ -2,7 +2,7 @@
 
 [Open TuneCore](https://adamisntdead.github.io/tunecore/) · [Browser source](web/) · [Build and test the site](docs/web.md)
 
-Try a synthesised sample immediately. To recognise your own music, open Listen and install the optional catalogue once. You can also transcribe without it. Recordings, analysis and saved sessions stay in this browser.
+Try a synthesised sample immediately. Identify ranks the likeliest tunes with their sheet music in the key you played, after you install the optional catalogue once. Transcribe writes out any melody in an ABC editor and needs no catalogue. Either can record for up to an hour. Recordings, analysis and saved sessions stay in this browser.
 
 ## Offline engine
 
