@@ -22,7 +22,7 @@ export async function worker(json){
   if(String(u).endsWith('.wasm'))return new Response(read(wasm))
   net.count++;if(net.offline)throw TypeError('fetch');return new Response(net.bytes)}
  globalThis.self={location:{href:'http://app.test/audio.mjs'},CompressionStream:globalThis.CompressionStream,
-  postMessage:({id,result,error,progress})=>{if(progress)return net.progress=progress;const [ok,no]=waits.get(id);waits.delete(id);error?no(Error(error)):ok(result)}}
+  postMessage:({id,result,error,progress,book})=>{if(book)return net.book=book;if(progress)return net.progress=progress;const [ok,no]=waits.get(id);waits.delete(id);error?no(Error(error)):ok(result)}}
  const load=()=>import(pathToFileURL(join(dir,'audio.mjs'))+'?'+Math.random())
  await load()
  const call=(op,args={},payload,sample=false)=>new Promise((ok,no)=>{const id=++serial;waits.set(id,[ok,no]);self.onmessage({data:{id,request:{op,...args},payload,sample}})})

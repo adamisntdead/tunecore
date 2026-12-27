@@ -5,25 +5,26 @@ import {rank} from './evidence.mjs'
 import {createViewer} from './score.mjs'
 import {landscape} from './landscape.mjs'
 import {tunes,demo} from './melodies.mjs'
-import {state,ready as stored} from './store.mjs'
+import {elsewhere,state,ready as stored} from './store.mjs'
 import {$,acts,btn,clock,esc,facts,go,icon,notice,pitch,sure,tuneName,when} from './ui.mjs'
 import {book,offer} from './views-catalogue.mjs'
 import {staff} from './views-staff.mjs'
 import {create,held,unsaved} from './views-session.mjs'
 const hills=landscape(),limit=3600
 const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}}
-let kind=keep('tunecore-mode')==='transcribe'?'transcribe':'identify',live=null,problem='',found=[]
+let kind=keep('tunecore-mode')==='transcribe'?'transcribe':'identify',live=null,problem='',found=[],wanted=null
 export const busy=()=>!!live
 const words={
- identify:['Tap to identify','Play ten seconds or more. Sets are fine too.'],
- transcribe:['Tap to transcribe','Play a tune to see its notes.']
+ identify:['Tap to identify','Play ten seconds or more, or a whole session. It records for up to 60 minutes.'],
+ transcribe:['Tap to transcribe','Play a tune to see its notes. It records for up to 60 minutes.']
 }
 const errors={
  denied:'The microphone is blocked. Allow it for this site in your browser settings, then tap again. You can also upload a recording.',
  missing:'No microphone found. Connect one, or upload a recording.',taken:'Another app is using the microphone. Close it and tap again.',
  mic:'The microphone did not start. Tap to try again, or upload a recording.',busy:'Something else is still being analysed. Wait a moment and tap again.',
  short:'That was too short. Record at least one second.',storage:'This recording could not be opened from this device’s storage.',
- engine:'The audio engine stopped. Reload the page to restart it.',decode:'That file could not be read as audio. Try a WAV, MP3 or M4A.'
+ engine:'The audio engine stopped. Reload the page to restart it.',decode:'That file could not be read as audio. Try a WAV, MP3 or M4A.',
+ session_limit:'That recording is longer than six hours, the most that can be read at once. Split it and upload the parts.'
 }
 const warnings={engine:'Live results have stopped. Recording goes on, and is analysed when you stop.',storage:'This device is short of storage, so the recording is only held in memory. Keep this page open.'}
 const explain=e=>errors[e.message]||(e.name==='EncodingError'?errors.decode:'Something went wrong and the recording was not analysed. Try again.')
@@ -70,7 +71,7 @@ function stage(title,file){
 }
 function waiting(s){
  const el=$('#wait');if(!el||live.ranked)return
- el.textContent=!book.info&&!live.sample?'No catalogue on this device yet. Your recording will be kept, and you can name it when you stop.':
+ el.textContent=book.waiting?'The catalogue is downloaded and is used when you stop.':!book.info&&!live.sample?'No catalogue on this device yet. Your recording will be kept, and you can name it when you stop.':
   s<10?'The first suggestions come after ten seconds.':'Listening for a phrase that matches…'
  el.style.setProperty('--part',Math.min(1,s/10));el.classList.toggle('fill',s<10&&(!!book.info||!!live.sample))
 }
@@ -102,7 +103,7 @@ function status(v){
 function ranks(list){
  const box=$('#ranks');if(!box)return
  const old=new Map([...box.children].map(li=>[li.dataset.tid,li.getBoundingClientRect().top]))
- box.innerHTML=list.candidates.map((c,i)=>'<li data-tid="'+esc(c.tid)+'" class="rank'+(i?'':' first')+'"><span class="grow"><b>'+esc(tuneName(c.title))+'</b><small>'+esc(facts(c))+'</small></span>'+sure(c)+'</li>').join('')
+ box.innerHTML=list.candidates.map((c,i)=>'<li data-tid="'+esc(c.tid)+'" class="rank'+(i?'':' first')+'"><span class="grow"><b>'+esc(tuneName(c.title))+'</b><small>'+esc((live.heardTunes||[]).slice(0,-1).includes(String(c.tid))?'Heard earlier':facts(c))+'</small></span>'+sure(c)+'</li>').join('')
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const li of box.children){
   const from=old.get(li.dataset.tid),to=li.getBoundingClientRect().top
   if(from==null)li.animate([{opacity:0},{opacity:1}],240);else if(from!==to)li.animate([{transform:'translateY('+(from-to)+'px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})
@@ -121,10 +122,12 @@ function updated({windows=[],notes=[],seconds,duration}){
  // In a set, the tune being played now matters more than the longest so far.
  const all=rank(windows),now=s.file?all:rank(windows.slice(-6)),list=now.state==='match'?now:all
  if(!list.candidates.length){if(!s.ranked)waiting(seconds);return}
+ const top=list.candidates[0],past=s.heardTunes??=[]
+ if(list.state==='match'&&past.at(-1)!==String(top.tid)){past.includes(String(top.tid))&&past.splice(past.indexOf(String(top.tid)),1);past.push(String(top.tid))}
  s.ranked=true;$('#wait').textContent='';$('#wait').classList.remove('fill')
- $('#listhead').textContent=heads[list.state]
+ $('#listhead').textContent=list.state==='match'&&past.length>1&&!s.file?'Now playing':heads[list.state]
  ranks(list)
- s.say=list.state==='match'&&!s.file?tuneName(list.candidates[0].title)+'. Stop now, or keep playing.':''
+ s.say=list.state==='match'&&!s.file?(past.length>1?'Now: ':'')+tuneName(top.title)+'. Stop now, or keep playing.':''
 }
 /** Engrave the settled notes at a pace the worker can afford. Long takes show the latest bars. */
 async function engrave(notes){
@@ -139,6 +142,7 @@ async function engrave(notes){
   const view=await createViewer(next,{abc:out.abc,title:''})
   s.view?.destroy();s.view=view
   for(const el of [...$('#sheet')?.children||[]])if(el!==next)el.remove()
+  root.classList.add('written');$('#sheet').scrollTop=$('#sheet').scrollHeight
   $('#wait').textContent=from?'Latest bars. The whole tune is kept.':''
  }catch(e){console.warn(e)}
  finally{s.drawing=false;s.next=performance.now()+Math.max(1800,(performance.now()-began)*6)}
@@ -199,7 +203,9 @@ acts.upload=()=>$('#file').click()
 $('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)read(f,{title:f.name.replace(/\.[^.]+$/,'')})}
 const pickDraft=id=>found.find(d=>String(d.id)===id)
 acts.recover=async id=>{
+ if(!root?.isConnected){wanted=id;return go('#listen')}
  const d=pickDraft(id);let blob
+ if(!d)return
  try{blob=await recover(d.id)}catch(e){return fail(e)}
  await read(blob,{mode:d.mode,date:d.date,marks:d.marks,draft:d.id})
 }
@@ -212,10 +218,11 @@ document.addEventListener('change',e=>{
  kind=e.target.value;keep('tunecore-mode',kind);problem=''
  const old=$('.stage'),box=document.createElement('div');box.innerHTML=idle()
  old.querySelector('.prompt').replaceWith(box.querySelector('.prompt'))
- old.querySelector('.offer')?.remove();old.querySelector('.alert')?.remove()
+ old.querySelector('.offer,.ready')?.remove();old.querySelector('.alert')?.remove()
  const o=box.querySelector('.offer');if(o)old.querySelector('.under').before(o)
 })
-book.addEventListener('change',()=>{const o=$('.stage .offer');if(o&&book.info)o.remove()})
+book.addEventListener('change',()=>{const o=$('.stage .offer');if(o&&book.info)o.outerHTML='<p class="offer-text ready" role="status">'+icon('tick',16)+'Catalogue ready</p>'})
+elsewhere.addEventListener('change',()=>refresh())
 export async function listen(main,arg,here){
  root=document.createElement('div');main.replaceChildren(root);paint()
  const list=await drafts();await stored
@@ -223,5 +230,6 @@ export async function listen(main,arg,here){
  const next=list.filter(d=>!held(d.id)),changed=next.length||found.length
  found=next
  if(changed||state.historyRows.length)refresh()
+ const id=wanted;wanted=null;if(id)acts.recover(id)
  return ()=>{problem=''}
 }

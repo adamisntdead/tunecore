@@ -100,10 +100,16 @@ def samples(page, folder):
         assert len(found) == 3 and {t for t, _, _ in found} == set(names), found
         assert all(word in words and 5 <= bar <= 100 for _, word, bar in found), found
         assert page.inner_text("h1").strip() == name
+        # Every candidate is in view on a phone. The music opens with a tap.
+        assert page.locator(".candbody .sc-svg").count() == 0
+        low = page.evaluate("Math.max(...[...document.querySelectorAll('.candhead')].map(b => b.getBoundingClientRect().bottom))")
+        assert low <= page.evaluate("document.querySelector('nav').getBoundingClientRect().top"), low
+        page.click("li.cand .candhead")
         page.wait_for_selector(".candbody .sc-svg")
         fits(page)
         page.click("[data-act=back]")
     page.click('[data-act="sample:0"]')
+    page.click("li.cand .candhead")
     page.click('[data-act="pick:0:0"]')
     page.wait_for_selector(".cand .tag.good")
     page.click("#tab-notes")
@@ -121,6 +127,14 @@ def samples(page, folder):
     page.click("[data-do=undo]")
     page.wait_for_function("old => document.querySelector('.sc-code textarea').value === old", arg=first)
     page.click("[data-do=redo]")
+    page.wait_for_function("old => document.querySelector('.sc-code textarea').value === old", arg=raised)
+    # Other bar lines keep the correction, and one step back brings the old ones again.
+    page.click('[data-do="panel:metre"]')
+    page.select_option("[data-pick=metre]", "4/4")
+    page.click("[data-do=rebar]")
+    page.wait_for_function("document.querySelector('.sc-code textarea').value.includes('M:4/4')")
+    assert "Your changes to the notes were kept" in page.inner_text(".sc-status")
+    page.click(".sc-status [data-do=undo]")
     page.wait_for_function("old => document.querySelector('.sc-code textarea').value === old", arg=raised)
     # Type in the ABC itself.
     edited = raised.rstrip() + " d2 e2 |]"

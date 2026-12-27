@@ -243,7 +243,7 @@ if(!isMainThread&&workerData?.calibrate){
  write(join(out,kind+seed+'.wav'),b);console.log(kind,settings[sid].tune_id,truth)
 }else if(args[0]==='fit'){
  const {rows:evidence,rank,sections,model,bands}=await import('../../web/evidence.mjs')
- const all=read(join(args[1],'runs.jsonl'),'utf8').trim().split('\n').map(l=>JSON.parse(l)),clips=all.filter(c=>c.kind!=='set'),sets=all.filter(c=>c.kind==='set')
+ const all=read(join(args[1],'runs.jsonl'),'utf8').trim().split('\n').map(l=>JSON.parse(l)).sort((a,b)=>a.id-b.id),clips=all.filter(c=>c.kind!=='set'),sets=all.filter(c=>c.kind==='set')
  const right=(c,t)=>c.kind==='present'&&t.tid===c.tid,pct=(a,b)=>b?(100*a/b).toFixed(1)+'% ('+a+'/'+b+')':'-'
  // Live use sees every prefix, so train on prefixes. Each clip counts once however long it is.
  const examples=split=>clips.filter(c=>c.split===split).flatMap(c=>c.windows.flatMap((_,k)=>evidence(c.windows.slice(0,k+1)).slice(0,6).map(t=>({x:t.x,y:+right(c,t),w:1/c.windows.length}))))

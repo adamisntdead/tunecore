@@ -144,9 +144,18 @@ async function query({q,limit=50},sample){
  }
  return hits.sort((a,b)=>b[0]-a[0]||a[2][6][0].length-b[2][6][0].length).slice(0,limit).map(([,k,[tid,sid,mode,meter,dance,,alias]])=>({tid,sid,title:alias[0],mode,meter,dance,...k&&{alias:alias[k]}}))
 }
-let engine,examples,info=null
+let engine,examples,info=null,later=null
 let queue=Promise.resolve(),gate=queue
-const known=async()=>info&&{...info,sheets:!!await sheets()}
+const known=async()=>info?{...info,sheets:!!await sheets()}:later&&{pending:true}
+/** The engine takes no catalogue while it holds a recording. Keep it until that ends, then announce it. */
+function shelve(book){
+ try{info=engine.call({op:'load'},book);later=null}
+ catch(e){if(e.message!=='busy')throw e;later=book}
+}
+async function settle(){
+ if(!later)return
+ try{shelve(later);if(info)self.postMessage({book:await known()})}catch{later=null}
+}
 async function run({id,request,payload,sample}){
  const op=request.op
  if(op==='boot'){
@@ -157,14 +166,15 @@ async function run({id,request,payload,sample}){
    return engine.call({op:'info'})
  }
  if(op==='install'||op==='restore'){
-   if(info&&!request.refresh)return known()
+   if((info||later)&&!request.refresh)return known()
    const book=await catalogue(op==='install',request.refresh,progress=>self.postMessage({id,progress}))
-   if(book&&!info)info=engine.call({op:'load'},book)
+   if(book&&!info)shelve(book)
    return known()
  }
  if(op==='remove'){
-   shelf=names=null
-   await caches.delete(cacheName);engine.call({op:'unload'});info=null;return true
+   // First, as it fails while a recording is held, and then nothing should be lost.
+   engine.call({op:'unload'})
+   shelf=names=later=info=null;await caches.delete(cacheName);return true
  }
  const e=sample?examples:engine
  return e.call(request,payload)
@@ -177,6 +187,7 @@ self.onmessage=({data})=>{
   try{
    const result=await (!look?run(data):request.op==='tune'?tune(+request.tid,sample||request.tid>=900000):query(request,sample))
    self.postMessage({id,result},result instanceof Uint8Array?[result.buffer]:[])
+   if(!look&&!sample&&/^(finish|cancel)$/.test(request.op))await settle()
   }catch(err){self.postMessage({id,error:err.message})}
  })
  if(!look)queue=job

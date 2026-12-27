@@ -29,7 +29,7 @@ python -m tools.compare OLD_LIB NEW_LIB target/library.tcd AUDIO_DIR
 
 These figures come from synthesised clips made from catalogue settings with varied tempo, tuning, slips, noise and timbre. **No recording of a real player was used to fit or test the confidence words or the notation.** Real instruments, rooms and phones will be harder. Treat the numbers as regression checks.
 
-The confidence model in [evidence.mjs](../web/evidence.mjs) was fitted on 390 clips and scored on 820, split by tune. The 385 whole clips of the test split gave the following results. The [full output](tests/results/evidence.txt) has both splits.
+The confidence model in [evidence.mjs](../web/evidence.mjs) was fitted on 385 clips and checked on 385 others, split by tune, plus 50 simulated sets. The shipped weights were fitted with an earlier build of the engine. A refit on the current build moves them slightly and leaves the table within a few clips, so they were kept. The other 385 clips gave the following results. The [full output](tests/results/evidence.txt) has both splits.
 
 | Test split | Result |
 |---|---|

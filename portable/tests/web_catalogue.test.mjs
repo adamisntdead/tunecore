@@ -66,6 +66,15 @@ test('catalogue worker',{skip:!existsSync(wasm)&&'engine not built'},async t=>{
  await t.test('a refresh is possible while a recording is being analysed',async()=>{
   await call('start');await call('install',{refresh:true});await call('push',{},new Float32Array(12000));await call('finish')
  })
+ await t.test('a catalogue that arrives during a recording waits for its end',async()=>{
+  await call('remove');await call('start');net.book=null
+  assert.deepEqual(await call('install'),{pending:true});assert.equal(net.book,null)
+  await call('push',{},new Float32Array(12000));await call('finish');await call('restore')
+  assert.equal(net.book?.settings,5);assert.equal((await call('tune',{tid:'10'})).settings.length,2)
+  // Removing it is refused while a recording holds it, and then nothing is lost.
+  await call('start');await assert.rejects(call('remove'));assert(store.size>0);await call('cancel')
+  assert.equal((await call('restore')).sheets,true);assert.equal((await call('tune',{tid:'10'})).settings.length,2)
+ })
  await t.test('full storage and removal',async()=>{
   await call('remove');await fails(call('tune',{tid:'10'}),'sheet_missing')
   net.full=true

@@ -101,7 +101,7 @@ python -m tests.contracts target/fixture/analysis.json
 cargo build --locked --release --lib --target wasm32-unknown-unknown
 node tests/wasm.mjs target/fixture
 python tests/browser.py target/fixture
-node --test tests/web_catalogue.test.mjs tests/web_evidence.test.mjs
+node --test tests/web_catalogue.test.mjs tests/web_corrections.test.mjs tests/web_evidence.test.mjs
 bash tools/stage_web.sh target/wasm32-unknown-unknown/release/tunecore.wasm
 python tests/site.py
 python -m tools.eval_shifts target/fixture/index.tcd

@@ -29,7 +29,7 @@ jobs:
           diff -u tests/results/shifts.csv "$RUNNER_TEMP/shifts.csv"
           cargo build --locked --release --lib --target wasm32-unknown-unknown
           node tests/wasm.mjs "$RUNNER_TEMP/fixture"
-          node --test tests/web_catalogue.test.mjs tests/web_evidence.test.mjs
+          node --test tests/web_catalogue.test.mjs tests/web_corrections.test.mjs tests/web_evidence.test.mjs
           python -m pip install playwright
           python -m playwright install chromium --only-shell
           python tests/browser.py "$RUNNER_TEMP/fixture"

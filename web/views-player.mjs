@@ -6,7 +6,7 @@ const speeds=[.5,.6,.75,.9,1,1.25]
 export function player(el,item,changed){
  const url=URL.createObjectURL(item.blob),total=item.duration
  el.innerHTML='<audio src="'+url+'" preload="auto" playsinline></audio><button class="play" data-p="play" aria-label="Play">'+icon('play',22)+'</button>'+
- '<div class="track"><div class="pins"></div><input type="range" min="0" max="'+total+'" step="0.01" value="0" aria-label="Position in the recording"></div><span class="time"><b>0:00</b> / '+clock(total)+'</span>'+
+ '<div class="track"><div class="pins"></div><input type="range" min="0" max="'+total+'" step="0.01" value="0" aria-label="Position in the recording"></div><span class="time"><b>0:00</b> / '+clock(total)+'</span><button class="chip practise" data-p="practise" aria-expanded="false">Practise</button>'+
  '<div class="tools"><label class="speed"><span class="sr">Speed</span><select aria-label="Speed">'+speeds.map(v=>'<option value="'+v+'"'+(v===1?' selected':'')+'>'+v+'×</option>').join('')+'</select></label>'+
  [['loop','<span class="wide">Loop</span>','Loop','loop'],['from','<span class="wide">Loop f</span><span class="slim">F</span>rom','Loop from here'],['to','<span class="wide">Loop t</span><span class="slim">T</span>o','Loop to here'],['mark','<span class="wide">Mark</span>','Mark this place','mark'],['focus','Focus<span class="wide">&nbsp;melody</span>','Focus melody']].map(([k,t,l,i])=>'<button class="chip" data-p="'+k+'" aria-label="'+l+'"'+(['loop','focus'].includes(k)?' aria-pressed="false"':'')+'>'+(i?icon(i,16):'')+'<span>'+t+'</span></button>').join('')+'</div>'
  const q=s=>el.querySelector(s),audio=q('audio'),bar=q('input'),pins=q('.pins'),time=q('.time b')
@@ -57,6 +57,7 @@ export function player(el,item,changed){
   if(s)return seek(+s.dataset.seek)
   if(!b)return
   const k=b.dataset.p,t=at()
+  if(k==='practise')return b.setAttribute('aria-expanded',el.classList.toggle('open'))
   try{
    if(k==='play'){const a=solo||audio;return a.paused?await a.play():a.pause()}
    if(k==='focus')return await focus(b)

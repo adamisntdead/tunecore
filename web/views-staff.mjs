@@ -22,7 +22,7 @@ export function staff(canvas){
   frame=requestAnimationFrame(draw)
   if(!w)return
   const now=clock+Math.min(.12,(performance.now()-at)/1000),gap=Math.min(15,h/11),base=h/2+gap*2
-  const rate=Math.max(96,Math.min(150,w/5.5)),edge=w*(w>600?.86:.82),span=w/rate
+  const wide=w>600,rate=Math.max(130,Math.min(170,w/5.5)),head=gap*(wide?.62:.48),edge=w*(wide?.86:.82),span=w/rate
   const x=still.matches?t=>(t-Math.floor(now/span)*span)*rate:t=>edge-(now-t)*rate
   const y=m=>base-(place(m+shift)-30)*gap/2
   g.clearRect(0,0,w,h);g.lineWidth=1;g.strokeStyle=soft
@@ -34,14 +34,17 @@ export function staff(canvas){
    g.globalAlpha=Math.min(1,Math.max(.12,(l+10)/90));g.strokeStyle=soft;g.lineWidth=1
    g.beginPath();for(let k=28;k>=p-.25;k-=2){const z=base-(k-30)*gap/2;g.moveTo(l-4,z);g.lineTo(l+gap*1.5,z)}for(let k=40;k<=p+.25;k+=2){const z=base-(k-30)*gap/2;g.moveTo(l-4,z);g.lineTo(l+gap*1.5,z)}g.stroke()
    g.fillStyle=g.strokeStyle=ink;g.lineWidth=1.6
-   g.beginPath();g.ellipse(l+gap*.55,q,gap*.62,gap*.44,-.35,0,7);g.fill()
-   g.beginPath();g.moveTo(l+(up?gap*1.1:0),q);g.lineTo(l+(up?gap*1.1:0),q+(up?-3:3)*gap);g.stroke()
+   g.beginPath();g.ellipse(l+gap*.55,q,head,head*.72,-.35,0,7);g.fill()
+   // Stems only add clutter where notes sit this close.
+   if(wide){g.beginPath();g.moveTo(l+(up?gap*1.1:0),q);g.lineTo(l+(up?gap*1.1:0),q+(up?-3:3)*gap);g.stroke()}
    if([1,3,6,8,10].includes(m%12)){g.font='600 '+gap*1.25+'px DM,sans-serif';g.textAlign='right';g.fillText([3,8,10].includes(m%12)?'♭':'♯',l-2,q+gap*.42)}
   }
   g.globalAlpha=1;g.strokeStyle=hot;g.lineWidth=3.2
+  // The line runs only where no note has settled yet.
+  const from=(notes.at(-1)?.[1]??-1)/200
   let last
   for(const [t,m] of trace){
-   const l=x(t);if(!m||l<0){last=null;continue}
+   const l=x(t);if(!m||l<0||t<from){last=null;continue}
    const q=y(m)
    if(last&&Math.abs(last[2]-m)<9&&t-last[3]<.2){g.globalAlpha=Math.max(.06,1-(now-t)/6);g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(l,q);g.stroke()}
    last=[l,q,m,t]
